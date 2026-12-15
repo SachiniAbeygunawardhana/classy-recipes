@@ -1,9 +1,0 @@
-{
-  "title": "Pumpkin Soup",
-  "category": "SOUPS",
-  "servings": 4, "prepMinutes": 15, "cookMinutes": 25,
-  "ingredients": ["500 g pumpkin, cubed", "1 onion, chopped", "2 cloves garlic", "3 cups vegetable stock", "1/2 cup coconut milk", "Salt and pepper"],
-  "steps": ["Sauté the onion and garlic until soft.", "Add the pumpkin and stock; simmer for 20 minutes.", "Blend until smooth, stir in the coconut milk and season."],
-  "tips": ["Add a pinch of nutmeg for warmth."],
-  "dummy": true
-}

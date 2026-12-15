@@ -2,8 +2,12 @@ package com.classycooking.cookingrecipes;
 
 import com.classycooking.cookingrecipes.importer.RecipeImporter;
 import com.classycooking.cookingrecipes.recipe.RecipeRepository;
+import com.classycooking.cookingrecipes.recipe.RecipeService;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import jakarta.validation.Validator;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -11,6 +15,10 @@ import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.transaction.support.TransactionTemplate;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.*;
@@ -32,6 +40,10 @@ class RecipeApiTest {
     @Autowired RecipeRepository repository;
     @Autowired RecipeImporter importer;
     @Autowired JdbcTemplate jdbc;
+    @Autowired ObjectMapper mapper;
+    @Autowired Validator validator;
+    @Autowired RecipeService service;
+    @Autowired TransactionTemplate tx;
 
     @BeforeEach
     void clean() {
@@ -123,15 +135,31 @@ class RecipeApiTest {
     }
 
     @Test
-    void importerLoadsDummiesOnceAndTheyCanBeRemoved() throws Exception {
-        RecipeImporter.Report first = importer.importAll();
-        assertThat(first.failed()).isEmpty();
-        assertThat(first.imported()).hasSizeGreaterThanOrEqualTo(10);
+    void importerLoadsEachFileOnceAndDummiesCanBeTold(@TempDir Path dir) throws Exception {
+        Files.writeString(dir.resolve("dummy.json"), """
+                {"title":"Sample Soup","category":"SOUPS","ingredients":["water"],"steps":["Boil"],"dummy":true}""");
+        Files.createDirectories(dir.resolve("cakes"));
+        Files.writeString(dir.resolve("cakes/p01-book.json"), """
+                {"title":"Book Cake","category":"CAKES","ingredients":["flour"],"steps":["Bake"],
+                 "unclear":["page 1: amount of sugar"]}""");
+        RecipeImporter local = new RecipeImporter(dir.toString(), false, mapper, validator, service, repository, jdbc, tx);
 
-        RecipeImporter.Report second = importer.importAll();
+        RecipeImporter.Report first = local.importAll();
+        assertThat(first.failed()).isEmpty();
+        assertThat(first.imported()).containsExactly("cakes/p01-book.json", "dummy.json");
+
+        RecipeImporter.Report second = local.importAll();
         assertThat(second.imported()).isEmpty();
 
-        assertThat(repository.findByDummyTrue()).hasSize(first.imported().size());
+        assertThat(repository.findByDummyTrue()).hasSize(1);
+        assertThat(repository.findByNeedsCheckTrueOrderByTitle()).extracting("title").containsExactly("Book Cake");
+    }
+
+    @Test
+    void realRecipeFilesAllImport() {
+        RecipeImporter.Report report = importer.importAll();
+        assertThat(report.failed()).isEmpty();
+        assertThat(repository.findByDummyTrue()).isEmpty();
     }
 
     @Test

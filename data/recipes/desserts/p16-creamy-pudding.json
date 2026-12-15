@@ -3,25 +3,25 @@
   "category": "DESSERTS",
   "ingredients": [
     "# With a small tin (390 g)",
-    "milkmade small tin 1",
+    "Milkmaid small tin 1",
     "water 1½ (small tins)",
-    "eggs yolks 2",
-    "jelatin 1½ tbsp",
-    "vanila 1 tsp",
+    "egg yolks 2",
+    "gelatin 1½ tbsp",
+    "vanilla 1 tsp",
     "sugar 1 tbsp [?]",
     "# With a large tin (510 g)",
-    "milkmade large tin 1",
+    "Milkmaid large tin 1",
     "water 1½ (large tins)",
-    "eggs yolks 3",
-    "jelatin 1½ tbsp",
-    "vanila 1½ tsp",
+    "egg yolks 3",
+    "gelatin 1½ tbsp",
+    "vanilla 1½ tsp",
     "sugar 2 tbsp"
   ],
   "steps": [
-    "Soak the jelatin.",
-    "Combine milkmade, water, egg yolks and cook until the egg yolks are cooked. Add sugar at the end.",
-    "Add the cooked mixture to jelatin and stir well.",
-    "Add vanila."
+    "Soak the gelatin.",
+    "Combine Milkmaid, water, egg yolks and cook until the egg yolks are cooked. Add sugar at the end.",
+    "Add the cooked mixture to gelatin and stir well.",
+    "Add vanilla."
   ],
   "unclear": [
     "The steps use the ingredient numbers (\"combine 1, 2, 3\", \"add 6\", \"add 5\"); I replaced them with the names.",

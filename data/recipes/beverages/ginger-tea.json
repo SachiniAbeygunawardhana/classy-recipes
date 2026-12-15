@@ -1,8 +1,0 @@
-{
-  "title": "Ginger Tea",
-  "category": "BEVERAGES",
-  "servings": 2, "prepMinutes": 2, "cookMinutes": 5,
-  "ingredients": ["2 cups water", "1 inch fresh ginger, crushed", "2 tsp tea leaves", "Sugar or honey to taste"],
-  "steps": ["Boil the water with the ginger for 3 minutes.", "Add the tea leaves and simmer for 1 minute.", "Strain, sweeten and serve hot."],
-  "dummy": true
-}
