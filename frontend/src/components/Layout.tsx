@@ -6,7 +6,7 @@ import Icon from './Icon'
 
 export default function Layout() {
   const { pathname } = useLocation()
-  const { owner, logout } = useAuth()
+  const { owner, checked, logout } = useAuth()
   const navigate = useNavigate()
   // Braces matter: newer browsers return a Promise from scrollTo, which React would treat as a cleanup function.
   useEffect(() => {
@@ -31,6 +31,11 @@ export default function Layout() {
             <Link to="/search" className="icon-btn" aria-label="Search recipes" title="Search">
               <Icon name="search" />
             </Link>
+            {checked && !owner && pathname !== '/login' && (
+              <Link to={`/login?next=${encodeURIComponent(pathname)}`} className="btn btn-ghost btn-sm">
+                <Icon name="user" size={16} /> Log in
+              </Link>
+            )}
             {owner && (
               <>
                 <Link to={newHref} className="btn btn-primary btn-sm">
@@ -64,7 +69,6 @@ export default function Layout() {
           <span className="brand-name small">Classy Cooking</span>
           <span>
             Our family recipe book · © {new Date().getFullYear()}
-            {!owner && <> · <Link to="/login" className="footer-link">Owner login</Link></>}
           </span>
         </div>
       </footer>
