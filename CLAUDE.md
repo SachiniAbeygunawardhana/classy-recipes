@@ -26,7 +26,8 @@
 - Full build (SPA + jar, tests): `./mvnw package` → `java -jar target/cooking-recipes-0.0.1-SNAPSHOT.jar` (http://localhost:8080)
 - Frontend dev: `cd frontend && PATH="$PWD/node:$PATH" npm run dev` (needs backend on :8080). System Node 16 is too old; use `frontend/node`.
 - No ADMIN_PASSWORD_HASH locally → temporary owner password is printed in the startup log.
-- Git: commit and push straight to `main` (no branches).
+- Git: commit and push straight to `main` (no branches). Pushing to `main` redeploys the live site (Render).
+- Docker image: `docker build -t classy-cooking .` (same as Render). Deploy steps: `docs/DEPLOY.md`.
 
 ## Owner's rules
 <!-- The owner adds rules here over time. Keep each to one line. -->

@@ -2,7 +2,7 @@
 
 ## Status
 - Architecture v0.2 approved 2026-12-15. Repo: github.com/SachiniAbeygunawardhana/classy-recipes, push to `main` only.
-- **M1 + M2 done** (read-only site, redesign, owner login, recipe editor, photos). Next: **M3 PWA** or **M4 deploy**.
+- **M1 + M2 done** (read-only site, redesign, owner login, recipe editor, photos). **M4 deploy prepared** (Dockerfile, render.yaml, docs/DEPLOY.md; image tested on Postgres 16). Waiting for owner to create Neon + Render accounts and set env vars. M3 (home-screen extras) optional later.
 - Env: Java 17, Maven via `./mvnw`, Node 20 local in `frontend/node` (system Node 16 too old). Docker available.
 
 ## Built so far
@@ -20,7 +20,7 @@
 
 ## Decisions
 - Public read, owner-only write. Single owner from env (`ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH`, `REMEMBER_ME_KEY`).
-- Hosting: Render + Neon. Prod profile `prod` reads `DATABASE_URL` (jdbc form), `DATABASE_USERNAME`, `DATABASE_PASSWORD`.
+- Hosting: Render (free, Singapore, Docker) + Neon. `config/DatabaseUrlPostProcessor` converts Neon `postgresql://` URL. Owner hash via `java -jar app.jar hash-password` (owner runs it; never ask for the password).
 - Photos: optional 0–5/recipe, in Postgres behind `PhotoStorage`.
 - Slug kept on title edit; Sinhala-only title → `recipe-<id>`.
 - Importer: each file once (import_log) + skip if title exists.

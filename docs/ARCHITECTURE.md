@@ -172,7 +172,7 @@ cooking-recipes/
 ```
 
 ## 7. Deployment
-Build: `./mvnw package` → one jar (also wrapped in a small Docker image). Config through env vars: `DATABASE_URL`, `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH`.
+Build: `Dockerfile` (multi-stage: JDK + Maven + Node build → JRE runtime, non-root, ~350 MB, ~180 MB RAM). Render builds it from `main` using `render.yaml`. Config through env vars: `DATABASE_URL` (Neon `postgresql://` string accepted as is), `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH` (`java -jar app.jar hash-password`), `REMEMBER_ME_KEY`. Step-by-step: [DEPLOY.md](DEPLOY.md).
 
 | Option | Cost | Notes |
 |---|---|---|

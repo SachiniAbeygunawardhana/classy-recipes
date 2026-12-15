@@ -1,0 +1,10 @@
+.git
+.idea
+.localdb
+target
+frontend/node
+frontend/node_modules
+frontend/dist
+*.tsbuildinfo
+*.md
+!frontend/**/*.md

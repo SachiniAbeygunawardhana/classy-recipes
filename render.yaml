@@ -1,0 +1,19 @@
+# Render Blueprint: New > Blueprint > pick this repo. Builds the Dockerfile on every push to main.
+services:
+  - type: web
+    name: classy-cooking
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    autoDeploy: true
+    healthCheckPath: /api/categories
+    envVars:
+      - key: DATABASE_URL          # Neon connection string, pasted as shown in Neon
+        sync: false
+      - key: ADMIN_USERNAME        # your login name
+        sync: false
+      - key: ADMIN_PASSWORD_HASH   # from: java -jar target/cooking-recipes-0.0.1-SNAPSHOT.jar hash-password
+        sync: false
+      - key: REMEMBER_ME_KEY
+        generateValue: true
