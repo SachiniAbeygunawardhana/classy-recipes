@@ -1,6 +1,6 @@
 # Architecture — Classy Cooking
 
-Status: **Proposed v0.2** — owner's answers added; awaiting final approval. Requirements: [REQUIREMENTS.md](REQUIREMENTS.md).
+Status: **Approved v0.2** (2026-12-15). Requirements: [REQUIREMENTS.md](REQUIREMENTS.md).
 
 ## 1. Overview
 One Spring Boot application serves both the REST API and the built React app. It talks to one PostgreSQL database. The owner logs in through the same app; everyone else can only read.
@@ -23,7 +23,7 @@ flowchart LR
       SEC["Spring Security<br/>public GET · owner-only writes<br/>session cookie + CSRF"]
       API["REST controllers<br/>/api/recipes · /api/categories · /api/auth"]
       SVC["Service layer<br/>validation · slugs · search"]
-      IMP["Recipe importer<br/>upsert by slug"]
+      IMP["Recipe importer<br/>each file once"]
       IMG["Photo service<br/>store · serve with cache"]
       REPO["Spring Data JPA"]
       FW["Flyway migrations"]
@@ -134,7 +134,7 @@ erDiagram
    ```
    (`#` marks a heading. `unclear` lists anything to check; it isn't imported.)
 2. You review the list of unclear items and correct them.
-3. The importer (runs at startup when `app.import.enabled=true`, or via an owner-only `POST /api/admin/import`) **inserts recipes whose slug doesn't exist yet and leaves existing ones alone**, so edits made on the website are never overwritten.
+3. The importer (runs at startup when `app.import.on-startup=true`, or via an owner-only `POST /api/admin/import`) imports **each file once**: imported files are recorded in `import_log`, and a file whose title already exists is skipped. So edits or deletions made on the website are never undone. File path = `data/recipes/<category>/<name>.json`.
 4. `DELETE /api/admin/dummy` (owner only) removes all dummy recipes.
 
 ## 5. API (v1)

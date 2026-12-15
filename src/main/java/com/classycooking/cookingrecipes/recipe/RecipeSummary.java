@@ -1,0 +1,19 @@
+package com.classycooking.cookingrecipes.recipe;
+
+/** Lightweight recipe info for lists and search results. */
+public record RecipeSummary(
+        Long id,
+        String slug,
+        String title,
+        Category category,
+        String description,
+        Integer totalMinutes,
+        boolean hasVideo
+) {
+    static RecipeSummary from(Recipe r) {
+        Integer total = (r.getPrepMinutes() == null && r.getCookMinutes() == null) ? null
+                : (r.getPrepMinutes() == null ? 0 : r.getPrepMinutes()) + (r.getCookMinutes() == null ? 0 : r.getCookMinutes());
+        return new RecipeSummary(r.getId(), r.getSlug(), r.getTitle(), r.getCategory(), r.getDescription(),
+                total, r.getYoutubeUrl() != null);
+    }
+}

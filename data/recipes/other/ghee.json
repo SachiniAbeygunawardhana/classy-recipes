@@ -1,0 +1,9 @@
+{
+  "title": "Homemade Ghee",
+  "category": "OTHER",
+  "cookMinutes": 20,
+  "ingredients": ["500 g unsalted butter"],
+  "steps": ["Melt the butter on low heat.", "Simmer until the milk solids turn light brown and sink.", "Strain through a cloth into a clean, dry jar."],
+  "tips": ["Keeps for 3 months at room temperature."],
+  "dummy": true
+}

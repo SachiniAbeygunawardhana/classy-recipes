@@ -1,0 +1,18 @@
+{
+  "title": "Fish Patties",
+  "category": "SNACKS",
+  "description": "Crispy half-moon pastries with a spicy fish filling.",
+  "servings": 20, "prepMinutes": 45, "cookMinutes": 20,
+  "ingredients": [
+    "# Pastry", "2 cups flour", "2 tbsp butter", "1 egg", "Water as needed",
+    "# Filling", "1 can mackerel, drained", "2 potatoes, boiled and mashed", "1 onion, chopped", "1 green chilli", "Salt and pepper",
+    "# To fry", "Breadcrumbs", "Oil for deep frying"
+  ],
+  "steps": [
+    "Rub the butter into the flour, add the egg and enough water to make a soft dough. Rest 30 minutes.",
+    "Fry the onion and chilli, then mix in the fish, potato and seasoning. Cool.",
+    "Roll out the dough, cut circles, fill and fold into half moons. Seal with a fork.",
+    "Dip in egg, coat with breadcrumbs and deep fry until golden."
+  ],
+  "dummy": true
+}

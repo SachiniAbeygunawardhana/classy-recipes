@@ -1,0 +1,14 @@
+{
+  "title": "Kiribath (කිරිබත්)",
+  "category": "RICE",
+  "description": "Milk rice for celebrations.",
+  "servings": 6, "prepMinutes": 5, "cookMinutes": 30,
+  "ingredients": ["2 cups white raw rice", "3 cups water", "1 1/2 cups thick coconut milk", "1 tsp salt"],
+  "steps": [
+    "Wash the rice and cook it in the water until soft.",
+    "Add the coconut milk and salt, and cook on low heat until absorbed.",
+    "Spread on a plate, flatten and cut into diamonds."
+  ],
+  "tips": ["ලුණු මිරිස් සමඟ කන්න රසයි.", "Use a banana leaf for a nicer look."],
+  "dummy": true
+}
