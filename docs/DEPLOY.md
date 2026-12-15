@@ -47,10 +47,25 @@ Don't paste the password itself anywhere, and don't send it to anyone (Claude in
 ## 4. On your iPhone
 Open the URL in Safari. To keep it one tap away: **Share** → **Add to Home Screen**.
 
+## 5. Weekly backups (GitHub)
+Every Monday around 02:00 (Sri Lanka time), GitHub copies the whole database (recipes and photos) into one backup file and keeps it for 90 days.
+
+One-time setup:
+1. On GitHub, open the **classy-recipes** repository → **Settings** → **Secrets and variables** → **Actions** → **New repository secret**.
+2. Name: `DATABASE_URL`. Secret: the same Neon connection string as in step 1. Click **Add secret**.
+3. Go to **Actions** → **Database backup** → **Run workflow** → **Run workflow**. After about a minute, it should show a green tick. Open it: the log lists how many recipes and photos it saved.
+
+Where the backups are: **Actions** → **Database backup** → open a run → **Artifacts** (at the bottom of the page).
+- The repository is public, so anyone signed in to GitHub can download them. They only contain what the site already shows (no passwords).
+- If a backup fails, GitHub emails you.
+- The job keeps its own schedule switched on, so it keeps running even if nothing is committed for months. If GitHub ever emails that the workflow was disabled, open **Actions** → **Database backup** → **Enable workflow**.
+
+Restoring (only if the database is lost): create a new, empty Neon database, then ask Claude to restore the latest backup file into it (`pg_restore --no-owner`). Then put the new connection string into Render's `DATABASE_URL` and the GitHub secret.
+
 ## Good to know
 - **Free plan sleep:** after about 15 minutes without visitors, Render pauses the site. The next visit takes about a minute to wake it, and then it's fast again.
 - **Updates:** pushing to `main` redeploys automatically (about 5 minutes).
 - **Changing your password:** run step 2 again and paste the new hash into Render → your service → **Environment** → `ADMIN_PASSWORD_HASH` → **Save** (it redeploys).
 - **Dummy recipes** are imported on the first start. Remove them later with the owner-only `DELETE /api/admin/dummy` (Claude can do this for you once the real recipes are in).
-- **Backups:** Neon keeps a short restore history on the free plan. The recipe text is also in `data/recipes/` in GitHub.
+- **Backups:** weekly to GitHub (step 5). Neon also keeps a short restore history on the free plan.
 - **Something wrong?** Render → your service → **Logs** shows the error. Copy the last lines to Claude, but leave out any passwords or connection strings.

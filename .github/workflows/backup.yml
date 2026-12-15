@@ -1,0 +1,50 @@
+# Weekly backup of the Neon database (recipes + photos). Setup and restore: docs/DEPLOY.md §5.
+name: Database backup
+
+on:
+  schedule:
+    - cron: '30 20 * * 0'   # Sundays 20:30 UTC = Monday 02:00 Sri Lanka time
+  workflow_dispatch:         # "Run workflow" button for a backup right now
+
+permissions:
+  contents: read
+  actions: write             # lets the last step keep this schedule switched on
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Back up the database
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "::error::The DATABASE_URL secret is missing. See docs/DEPLOY.md section 5."
+            exit 1
+          fi
+          export FILE="classy-cooking-$(date -u +%Y-%m-%d).dump"
+          mkdir backup
+          # postgres:18 tools can dump any older Postgres server too.
+          docker run --rm -e DATABASE_URL -e FILE -v "$PWD/backup:/backup" postgres:18 sh -ec '
+            pg_dump --format=custom --no-owner --no-privileges --dbname="$DATABASE_URL" --file="/backup/$FILE"
+            pg_restore --list "/backup/$FILE" > /dev/null
+            echo "Recipes: $(psql "$DATABASE_URL" -tAc "select count(*) from recipe")"
+            echo "Photos:  $(psql "$DATABASE_URL" -tAc "select count(*) from recipe_photo")"
+          '
+          ls -lh backup
+
+      - name: Save the backup (kept 90 days)
+        uses: actions/upload-artifact@v4
+        with:
+          name: classy-cooking-backup-${{ github.run_number }}
+          path: backup/
+          retention-days: 90
+          compression-level: 0   # the dump is already compressed
+
+      # GitHub pauses scheduled jobs in public repos after 60 days without commits.
+      # Re-enabling the workflow on every run resets that timer.
+      - name: Keep this schedule switched on
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/backup.yml/enable"
