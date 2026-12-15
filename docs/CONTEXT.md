@@ -2,7 +2,7 @@
 
 ## Status
 - Architecture v0.2 approved 2026-12-15. Repo: github.com/SachiniAbeygunawardhana/classy-recipes, push to `main` only.
-- **M1 + M2 done** (read-only site, redesign, owner login, recipe editor, photos). **M4 deploy prepared** (Dockerfile, render.yaml, docs/DEPLOY.md; image tested on Postgres 16). Waiting for owner to create Neon + Render accounts and set env vars. M3 (home-screen extras) optional later.
+- **M1 + M2 done** (read-only site, redesign, owner login, recipe editor, photos). **M4 done**: live on Render + Neon, UptimeRobot keep-awake set up, backup secret added (2026-12-15). M3 (home-screen extras) optional later.
 - Env: Java 17, Maven via `./mvnw`, Node 20 local in `frontend/node` (system Node 16 too old). Docker available.
 
 ## Built so far
