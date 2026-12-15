@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { api, ApiError } from '../api'
+import { useAuth } from '../auth'
 import { categoryById } from '../categories'
 import Icon from '../components/Icon'
 import { formatMinutes } from '../components/RecipeList'
@@ -38,6 +39,8 @@ export default function RecipePage() {
   const { data: r, error, loading } = useAsync(() => api.recipe(slug), [slug])
   const { checked, toggle, reset } = useChecklist(slug)
   const wake = useWakeLock()
+  const { owner } = useAuth()
+  const [photoIndex, setPhotoIndex] = useState(0)
 
   useEffect(() => {
     if (r) document.title = `${r.title} · Classy Cooking`
@@ -58,11 +61,13 @@ export default function RecipePage() {
     r.servings != null && { label: 'Serves', value: String(r.servings) },
   ].filter(Boolean) as { label: string; value: string }[]
   const ingredientCount = r.ingredients.filter((i) => !i.heading).length
+  const photo = r.photos[Math.min(photoIndex, r.photos.length - 1)]
 
   return (
     <article className="recipe">
-      <header className="recipe-head" style={{ background: cat.tint }}>
-        <div className="wrap">
+      <header className={`recipe-head${photo ? ' has-photo' : ''}`} style={{ background: cat.tint }}>
+        <div className="wrap recipe-head-grid">
+          <div className="recipe-head-text">
           <nav className="breadcrumb" aria-label="Breadcrumb">
             <Link to="/">Home</Link> <span aria-hidden="true">/</span>{' '}
             <Link to={`/category/${cat.path}`}>{cat.label}</Link>
@@ -95,7 +100,29 @@ export default function RecipePage() {
                 <Icon name="reset" size={18} /> Clear ticks
               </button>
             )}
+            {owner && (
+              <Link to={`/recipes/${r.slug}/edit`} className="btn btn-primary">
+                <Icon name="edit" size={18} /> Edit
+              </Link>
+            )}
           </div>
+          </div>
+
+          {photo && (
+            <div className="gallery">
+              <img className="gallery-main" src={photo.url} alt={r.title} />
+              {r.photos.length > 1 && (
+                <div className="gallery-thumbs">
+                  {r.photos.map((p, i) => (
+                    <button key={p.id} type="button" className={p === photo ? 'active' : undefined}
+                            aria-label={`Show photo ${i + 1}`} aria-pressed={p === photo} onClick={() => setPhotoIndex(i)}>
+                      <img src={p.thumbUrl} alt="" />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </header>
 

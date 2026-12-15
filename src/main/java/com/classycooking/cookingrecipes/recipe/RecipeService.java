@@ -1,6 +1,7 @@
 package com.classycooking.cookingrecipes.recipe;
 
 import com.classycooking.cookingrecipes.common.NotFoundException;
+import com.classycooking.cookingrecipes.photo.PhotoStorage;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -16,9 +17,11 @@ import java.util.UUID;
 public class RecipeService {
 
     private final RecipeRepository repository;
+    private final PhotoStorage photos;
 
-    public RecipeService(RecipeRepository repository) {
+    public RecipeService(RecipeRepository repository, PhotoStorage photos) {
         this.repository = repository;
+        this.photos = photos;
     }
 
     public List<CategoryCount> categories() {
@@ -38,16 +41,18 @@ public class RecipeService {
                     .replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
             pattern = "%" + escaped + "%";
         }
-        return repository.search(category, pattern).stream().map(RecipeSummary::from).toList();
+        List<Recipe> found = repository.search(category, pattern);
+        Map<Long, Long> covers = photos.covers(found.stream().map(Recipe::getId).toList());
+        return found.stream().map(r -> RecipeSummary.from(r, covers.get(r.getId()))).toList();
     }
 
     public RecipeResponse get(String slug) {
-        return RecipeResponse.from(find(slug));
+        return response(find(slug));
     }
 
     @Transactional
     public RecipeResponse create(RecipeRequest request) {
-        return RecipeResponse.from(create(request, false));
+        return response(create(request, false));
     }
 
     /** Creates a recipe. The slug comes from the title; Sinhala-only titles get "recipe-<id>". */
@@ -70,7 +75,7 @@ public class RecipeService {
     public RecipeResponse update(String slug, RecipeRequest request) {
         Recipe recipe = find(slug);
         apply(recipe, request);
-        return RecipeResponse.from(repository.saveAndFlush(recipe));
+        return response(repository.saveAndFlush(recipe));
     }
 
     @Transactional
@@ -83,6 +88,10 @@ public class RecipeService {
         List<Recipe> dummies = repository.findByDummyTrue();
         repository.deleteAll(dummies);
         return dummies.size();
+    }
+
+    private RecipeResponse response(Recipe recipe) {
+        return RecipeResponse.from(recipe, photos.list(recipe.getId()));
     }
 
     private Recipe find(String slug) {

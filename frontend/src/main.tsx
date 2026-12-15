@@ -8,11 +8,14 @@ import '@fontsource/noto-sans-sinhala/sinhala-400.css'
 import '@fontsource/noto-sans-sinhala/sinhala-600.css'
 import './styles.css'
 import App from './App'
+import { AuthProvider } from './auth'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
-      <App />
+      <AuthProvider>
+        <App />
+      </AuthProvider>
     </BrowserRouter>
   </StrictMode>,
 )

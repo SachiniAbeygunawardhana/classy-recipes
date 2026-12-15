@@ -8,12 +8,14 @@ public record RecipeSummary(
         Category category,
         String description,
         Integer totalMinutes,
-        boolean hasVideo
+        boolean hasVideo,
+        String coverUrl
 ) {
-    static RecipeSummary from(Recipe r) {
+    static RecipeSummary from(Recipe r, Long coverPhotoId) {
         Integer total = (r.getPrepMinutes() == null && r.getCookMinutes() == null) ? null
                 : (r.getPrepMinutes() == null ? 0 : r.getPrepMinutes()) + (r.getCookMinutes() == null ? 0 : r.getCookMinutes());
         return new RecipeSummary(r.getId(), r.getSlug(), r.getTitle(), r.getCategory(), r.getDescription(),
-                total, r.getYoutubeUrl() != null);
+                total, r.getYoutubeUrl() != null,
+                coverPhotoId == null ? null : "/api/photos/" + coverPhotoId + "/thumb");
     }
 }

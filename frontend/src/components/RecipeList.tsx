@@ -14,9 +14,13 @@ export default function RecipeList({ recipes, showCategory = true }: { recipes: 
           <li key={r.id}>
             <Link to={`/recipes/${r.slug}`} className="recipe-card">
               <div className="recipe-card-media" style={{ background: cat.tint }}>
-                <span className="monogram" lang={langOf(r.title)} aria-hidden="true">
-                  {Array.from(r.title)[0]}
-                </span>
+                {r.coverUrl ? (
+                  <img src={r.coverUrl} alt="" loading="lazy" />
+                ) : (
+                  <span className="monogram" lang={langOf(r.title)} aria-hidden="true">
+                    {Array.from(r.title)[0]}
+                  </span>
+                )}
                 {r.hasVideo && (
                   <span className="badge"><Icon name="play" size={12} /> Video</span>
                 )}

@@ -5,6 +5,8 @@ import CategoryPage from './pages/CategoryPage'
 import SearchPage from './pages/SearchPage'
 import RecipePage from './pages/RecipePage'
 import NotFoundPage from './pages/NotFoundPage'
+import LoginPage from './pages/LoginPage'
+import EditRecipePage from './pages/EditRecipePage'
 
 export default function App() {
   return (
@@ -14,6 +16,9 @@ export default function App() {
         <Route path="category/:path" element={<CategoryPage />} />
         <Route path="search" element={<SearchPage />} />
         <Route path="recipes/:slug" element={<RecipePage />} />
+        <Route path="recipes/:slug/edit" element={<EditRecipePage />} />
+        <Route path="new" element={<EditRecipePage />} />
+        <Route path="login" element={<LoginPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
