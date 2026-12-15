@@ -42,3 +42,4 @@ src/main/resources/static/
 .env
 .env.*
 .localdb/
+*.tsbuildinfo
