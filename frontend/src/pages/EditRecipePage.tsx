@@ -9,6 +9,7 @@ import ListEditor from '../components/ListEditor'
 import PhotoManager, { PendingPhoto } from '../components/PhotoManager'
 import { ErrorMessage, Loading } from '../components/Status'
 import { langOf } from '../lang'
+import { TRIED } from '../tried'
 import { emptyForm, FieldErrors, FormState, fromRecipe, fromServerErrors, toRequest, validate } from '../recipeForm'
 import type { CategoryId, PhotoInfo } from '../types'
 
@@ -165,6 +166,19 @@ function RecipeEditor({ slug, initial, initialPhotos = [] }: EditorProps) {
             </select>
             {err('category')}
           </div>
+          <fieldset className="field tried-choice">
+            <legend className="field-label">Have you tried it?</legend>
+            <div className="tried-options">
+              {[{ id: '' as const, label: 'Not set', tone: 'none' }, ...TRIED].map((t) => (
+                <label key={t.id || 'none'} className={`tried-option tried-${t.tone}${form.tried === t.id ? ' is-selected' : ''}`}>
+                  <input type="radio" name="tried" value={t.id} checked={form.tried === t.id}
+                         onChange={() => set('tried', t.id)} />
+                  <span className="tried-dot" aria-hidden="true" />
+                  {t.label}
+                </label>
+              ))}
+            </div>
+          </fieldset>
           <div className="field">
             <label className="field-label" htmlFor="f-description">Short description</label>
             <textarea {...field('description')} className="input" rows={2} maxLength={500} value={form.description}

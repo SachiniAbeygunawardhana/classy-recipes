@@ -2,6 +2,9 @@ export type CategoryId =
   | 'MAINS' | 'RICE' | 'SIDE_DISHES' | 'SOUPS' | 'DESSERTS'
   | 'SNACKS' | 'CAKES' | 'BEVERAGES' | 'OTHER'
 
+/** Whether the owner has cooked the recipe yet. null = not set. */
+export type TriedStatus = 'NOT_TRIED' | 'NEEDS_TWEAKS' | 'FINAL'
+
 export interface CategoryCount {
   id: CategoryId
   label: string
@@ -28,6 +31,7 @@ export interface RecipeSummary {
   totalMinutes: number | null
   hasVideo: boolean
   coverUrl: string | null
+  tried: TriedStatus | null
 }
 
 export interface Recipe {
@@ -45,6 +49,9 @@ export interface Recipe {
   youtubeUrl: string | null
   youtubeId: string | null
   dummy: boolean
+  tried: TriedStatus | null
+  /** Only sent to the owner. */
+  review?: { needsCheck: boolean; notes: string[] }
   photos: PhotoInfo[]
   createdAt: string
   updatedAt: string
@@ -62,6 +69,7 @@ export interface RecipeRequest {
   steps: string[]
   tips: string[]
   youtubeUrl: string | null
+  tried: TriedStatus | null
 }
 
 export interface Me {

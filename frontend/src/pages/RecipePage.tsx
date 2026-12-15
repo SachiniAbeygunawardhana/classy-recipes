@@ -5,7 +5,9 @@ import { useAuth } from '../auth'
 import { categoryById } from '../categories'
 import Icon from '../components/Icon'
 import { formatMinutes } from '../components/RecipeList'
+import CheckPanel from '../components/CheckPanel'
 import { ErrorMessage, Loading } from '../components/Status'
+import TriedBadge from '../components/TriedBadge'
 import { langOf } from '../lang'
 import { useAsync } from '../useAsync'
 import { useWakeLock } from '../useWakeLock'
@@ -36,10 +38,11 @@ function useChecklist(key: string) {
 
 export default function RecipePage() {
   const slug = useParams().slug!
-  const { data: r, error, loading } = useAsync(() => api.recipe(slug), [slug])
+  const { owner } = useAuth()
+  // Reload when logging in or out: the owner also gets the "to check" data.
+  const { data: r, error, loading } = useAsync(() => api.recipe(slug), [slug, owner])
   const { checked, toggle, reset } = useChecklist(slug)
   const wake = useWakeLock()
-  const { owner } = useAuth()
   const [photoIndex, setPhotoIndex] = useState(0)
 
   useEffect(() => {
@@ -74,6 +77,7 @@ export default function RecipePage() {
           </nav>
           <h1 className="display" lang={langOf(r.title)}>{r.title}</h1>
           {r.description && <p className="page-sub" lang={langOf(r.description)}>{r.description}</p>}
+          <TriedBadge tried={r.tried} className="tried-lg" />
 
           {stats.length > 0 && (
             <dl className="stats">
@@ -125,6 +129,8 @@ export default function RecipePage() {
           )}
         </div>
       </header>
+
+      {owner && r.review?.needsCheck && <div className="wrap"><CheckPanel key={r.slug} recipe={r} /></div>}
 
       <div className="wrap recipe-body">
         <aside className="panel ingredients">

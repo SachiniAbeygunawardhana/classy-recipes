@@ -87,6 +87,8 @@ erDiagram
     int cook_minutes "optional"
     varchar youtube_url "optional, validated"
     boolean dummy "true for test data"
+    varchar tried "NOT_TRIED, NEEDS_TWEAKS, FINAL or null; public"
+    boolean needs_check "owner's to-check list; true for book imports"
     timestamp created_at
     timestamp updated_at
   }
@@ -115,6 +117,12 @@ erDiagram
     bytea thumbnail "400px"
     timestamp created_at
   }
+  RECIPE ||--o{ RECIPE_CHECK_NOTE : has
+  RECIPE_CHECK_NOTE {
+    bigint recipe_id FK
+    int position
+    varchar text "Claude's [?] note; cleared when checked"
+  }
 ```
 
 - **Category is an enum**, not a table: the list is fixed (`MAINS, RICE, SIDE_DISHES, SOUPS, DESSERTS, SNACKS, CAKES, BEVERAGES, OTHER`, in display order). Adding one later is a one-line change plus a migration.
@@ -129,12 +137,12 @@ erDiagram
      "ingredients": ["250g butter", "# For the icing", "200g icing sugar"],
      "steps": ["Preheat oven to 180°C.", "Cream butter and sugar."],
      "tips": ["Use room-temperature eggs."],
-     "youtubeUrl": null, "dummy": false,
+     "youtubeUrl": null, "dummy": false, "tried": null,
      "unclear": ["Step 3: '[?] minutes'"]
    }
    ```
-   (`#` marks a heading. `unclear` lists anything to check; it isn't imported.)
-2. You review the list of unclear items and correct them.
+   (`#` marks a heading. `unclear` becomes the recipe's check notes. `tried` is optional.)
+2. Non-dummy imports get `needs_check = true` and appear on the owner's **To check** list (`/to-check`). The owner compares each one with the book, fixes it in the editor, then taps **Mark as checked**, which clears the flag and the notes. The notes are only in `RecipeResponse.review`, which is sent only to the owner. Recipes the owner types in are never on the list.
 3. The importer (runs at startup when `app.import.on-startup=true`, or via an owner-only `POST /api/admin/import`) imports **each file once**: imported files are recorded in `import_log`, and a file whose title already exists is skipped. So edits or deletions made on the website are never undone. File path = `data/recipes/<category>/<name>.json`.
 4. `DELETE /api/admin/dummy` (owner only) removes all dummy recipes.
 
@@ -143,7 +151,10 @@ erDiagram
 |---|---|---|---|
 | GET | `/api/categories` | public | Categories with recipe counts |
 | GET | `/api/recipes?category=&q=` | public | List / search (summary fields) |
-| GET | `/api/recipes/{slug}` | public | Full recipe |
+| GET | `/api/recipes/{slug}` | public | Full recipe (plus `review` for the owner) |
+| POST | `/api/recipes/{slug}/checked` | owner | Take off the "to check" list, clear notes |
+| GET | `/api/admin/to-check` | owner | Recipes still to check (all of `/api/admin/**` is owner-only, GET included) |
+| GET | `/api/ping` | public | Health check / keep-awake, no DB |
 | POST | `/api/recipes` | owner | Create |
 | PUT | `/api/recipes/{slug}` | owner | Update |
 | DELETE | `/api/recipes/{slug}` | owner | Delete |

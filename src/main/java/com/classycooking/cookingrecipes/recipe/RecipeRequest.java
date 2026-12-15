@@ -42,7 +42,10 @@ public record RecipeRequest(
 
         @Size(max = 300, message = "YouTube link is too long")
         @Pattern(regexp = YouTube.URL_REGEX, message = "Must be a YouTube link (youtube.com or youtu.be)")
-        String youtubeUrl
+        String youtubeUrl,
+
+        /** Optional; null means "not set". */
+        TriedStatus tried
 ) {
     public record Ingredient(
             @NotBlank(message = "Ingredient lines can't be empty")

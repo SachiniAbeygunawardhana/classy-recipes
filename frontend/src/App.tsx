@@ -7,6 +7,7 @@ import RecipePage from './pages/RecipePage'
 import NotFoundPage from './pages/NotFoundPage'
 import LoginPage from './pages/LoginPage'
 import EditRecipePage from './pages/EditRecipePage'
+import ToCheckPage from './pages/ToCheckPage'
 
 export default function App() {
   return (
@@ -18,6 +19,7 @@ export default function App() {
         <Route path="recipes/:slug" element={<RecipePage />} />
         <Route path="recipes/:slug/edit" element={<EditRecipePage />} />
         <Route path="new" element={<EditRecipePage />} />
+        <Route path="to-check" element={<ToCheckPage />} />
         <Route path="login" element={<LoginPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>

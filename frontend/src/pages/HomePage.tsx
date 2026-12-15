@@ -4,6 +4,7 @@ import { CATEGORIES } from '../categories'
 import Icon from '../components/Icon'
 import RecipeList from '../components/RecipeList'
 import SearchBox from '../components/SearchBox'
+import ToCheckBanner from '../components/ToCheckBanner'
 import { ErrorMessage } from '../components/Status'
 import { useAsync } from '../useAsync'
 
@@ -28,6 +29,8 @@ export default function HomePage() {
           <SearchBox large />
         </div>
       </section>
+
+      <ToCheckBanner />
 
       <section className="wrap section">
         <div className="section-head">

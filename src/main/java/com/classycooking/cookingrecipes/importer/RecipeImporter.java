@@ -101,7 +101,8 @@ public class RecipeImporter {
                     if (repository.existsByTitleIgnoreCase(req.title().strip())) {
                         skipped.add(key + " (title exists)");
                     } else {
-                        service.create(req, rf.dummy());
+                        // Real recipes from the book wait on the owner's "to check" list; dummies don't.
+                        service.create(req, rf.dummy(), !rf.dummy(), rf.unclearNotes());
                         imported.add(key);
                     }
                     jdbc.update("INSERT INTO import_log (source_key, imported_at) VALUES (?, ?)", key, OffsetDateTime.now());

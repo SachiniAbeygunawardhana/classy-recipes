@@ -9,13 +9,15 @@ public record RecipeSummary(
         String description,
         Integer totalMinutes,
         boolean hasVideo,
-        String coverUrl
+        String coverUrl,
+        TriedStatus tried
 ) {
     static RecipeSummary from(Recipe r, Long coverPhotoId) {
         Integer total = (r.getPrepMinutes() == null && r.getCookMinutes() == null) ? null
                 : (r.getPrepMinutes() == null ? 0 : r.getPrepMinutes()) + (r.getCookMinutes() == null ? 0 : r.getCookMinutes());
         return new RecipeSummary(r.getId(), r.getSlug(), r.getTitle(), r.getCategory(), r.getDescription(),
                 total, r.getYoutubeUrl() != null,
-                coverPhotoId == null ? null : "/api/photos/" + coverPhotoId + "/thumb");
+                coverPhotoId == null ? null : "/api/photos/" + coverPhotoId + "/thumb",
+                r.getTried());
     }
 }

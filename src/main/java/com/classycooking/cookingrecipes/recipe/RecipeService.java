@@ -41,26 +41,40 @@ public class RecipeService {
                     .replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
             pattern = "%" + escaped + "%";
         }
-        List<Recipe> found = repository.search(category, pattern);
+        return summaries(repository.search(category, pattern));
+    }
+
+    private List<RecipeSummary> summaries(List<Recipe> found) {
         Map<Long, Long> covers = photos.covers(found.stream().map(Recipe::getId).toList());
         return found.stream().map(r -> RecipeSummary.from(r, covers.get(r.getId()))).toList();
     }
 
-    public RecipeResponse get(String slug) {
-        return response(find(slug));
+    public RecipeResponse get(String slug, boolean owner) {
+        Recipe recipe = find(slug);
+        return RecipeResponse.from(recipe, photos.list(recipe.getId()), owner);
+    }
+
+    /** Owner-only: recipes imported from the book that still have to be checked. */
+    public List<RecipeSummary> toCheck() {
+        return summaries(repository.findByNeedsCheckTrueOrderByTitle());
     }
 
     @Transactional
     public RecipeResponse create(RecipeRequest request) {
-        return response(create(request, false));
+        return response(create(request, false, false, List.of()));
     }
 
-    /** Creates a recipe. The slug comes from the title; Sinhala-only titles get "recipe-<id>". */
+    /**
+     * Creates a recipe. The slug comes from the title; Sinhala-only titles get "recipe-<id>".
+     * Recipes transcribed from the book start on the owner's "to check" list, with the transcription doubts as notes.
+     */
     @Transactional
-    public Recipe create(RecipeRequest request, boolean dummy) {
+    public Recipe create(RecipeRequest request, boolean dummy, boolean needsCheck, List<String> checkNotes) {
         Recipe recipe = new Recipe();
         apply(recipe, request);
         recipe.setDummy(dummy);
+        recipe.setNeedsCheck(needsCheck);
+        checkNotes.stream().filter(n -> n != null && !n.isBlank()).forEach(n -> recipe.getCheckNotes().add(n.strip()));
         String base = Slugs.fromTitle(request.title());
         recipe.setSlug(base.isEmpty() ? "tmp-" + UUID.randomUUID() : uniqueSlug(base));
         repository.saveAndFlush(recipe);
@@ -78,6 +92,15 @@ public class RecipeService {
         return response(repository.saveAndFlush(recipe));
     }
 
+    /** Owner confirmed the recipe matches the book: it leaves the "to check" list and its notes are cleared. */
+    @Transactional
+    public RecipeResponse markChecked(String slug) {
+        Recipe recipe = find(slug);
+        recipe.setNeedsCheck(false);
+        recipe.getCheckNotes().clear();
+        return response(repository.saveAndFlush(recipe));
+    }
+
     @Transactional
     public void delete(String slug) {
         repository.delete(find(slug));
@@ -91,7 +114,7 @@ public class RecipeService {
     }
 
     private RecipeResponse response(Recipe recipe) {
-        return RecipeResponse.from(recipe, photos.list(recipe.getId()));
+        return RecipeResponse.from(recipe, photos.list(recipe.getId()), true);
     }
 
     private Recipe find(String slug) {
@@ -115,6 +138,7 @@ public class RecipeService {
         r.setPrepMinutes(req.prepMinutes());
         r.setCookMinutes(req.cookMinutes());
         r.setYoutubeUrl(blankToNull(req.youtubeUrl()));
+        r.setTried(req.tried());
         r.getIngredients().clear();
         req.ingredients().forEach(i -> r.getIngredients().add(new IngredientLine(i.text().strip(), i.heading())));
         r.getSteps().clear();

@@ -1,5 +1,7 @@
 package com.classycooking.cookingrecipes.recipe;
 
+import com.classycooking.cookingrecipes.auth.SecurityConfig;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -30,8 +32,8 @@ public class RecipeController {
     }
 
     @GetMapping("/recipes/{slug}")
-    public RecipeResponse get(@PathVariable String slug) {
-        return service.get(slug);
+    public RecipeResponse get(@PathVariable String slug, HttpServletRequest request) {
+        return service.get(slug, request.isUserInRole(SecurityConfig.OWNER_ROLE));
     }
 
     @PostMapping("/recipes")
@@ -43,6 +45,12 @@ public class RecipeController {
     @PutMapping("/recipes/{slug}")
     public RecipeResponse update(@PathVariable String slug, @Valid @RequestBody RecipeRequest request) {
         return service.update(slug, request);
+    }
+
+    /** Owner: the recipe matches the book. Removes it from the "to check" list. */
+    @PostMapping("/recipes/{slug}/checked")
+    public RecipeResponse markChecked(@PathVariable String slug) {
+        return service.markChecked(slug);
     }
 
     @DeleteMapping("/recipes/{slug}")

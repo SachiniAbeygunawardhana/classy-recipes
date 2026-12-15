@@ -1,4 +1,4 @@
-import type { CategoryId, Ingredient, Recipe, RecipeRequest } from './types'
+import type { CategoryId, Ingredient, Recipe, RecipeRequest, TriedStatus } from './types'
 
 /** Editable form state. Numbers are kept as strings so inputs can be empty. Each row has a stable key for React. */
 export interface Row {
@@ -15,6 +15,7 @@ export interface FormState {
   prepMinutes: string
   cookMinutes: string
   youtubeUrl: string
+  tried: TriedStatus | ''
   ingredients: Row[]
   steps: Row[]
   tips: Row[]
@@ -27,7 +28,7 @@ export const newRow = (text = '', heading = false): Row => ({ key: `r${++counter
 
 export function emptyForm(category: CategoryId | '' = ''): FormState {
   return {
-    title: '', category, description: '', servings: '', prepMinutes: '', cookMinutes: '', youtubeUrl: '',
+    title: '', category, description: '', servings: '', prepMinutes: '', cookMinutes: '', youtubeUrl: '', tried: '',
     ingredients: [newRow()], steps: [newRow()], tips: [],
   }
 }
@@ -42,6 +43,7 @@ export function fromRecipe(r: Recipe): FormState {
     prepMinutes: str(r.prepMinutes),
     cookMinutes: str(r.cookMinutes),
     youtubeUrl: r.youtubeUrl ?? '',
+    tried: r.tried ?? '',
     ingredients: r.ingredients.map((i) => newRow(i.text, i.heading)),
     steps: r.steps.map((s) => newRow(s)),
     tips: r.tips.map((t) => newRow(t)),
@@ -62,6 +64,7 @@ export function toRequest(f: FormState): RecipeRequest {
     prepMinutes: toInt(f.prepMinutes),
     cookMinutes: toInt(f.cookMinutes),
     youtubeUrl: orNull(f.youtubeUrl),
+    tried: f.tried || null,
     ingredients: filled(f.ingredients).map((r): Ingredient => ({ text: r.text.trim(), heading: !!r.heading })),
     steps: filled(f.steps).map((r) => r.text.trim()),
     tips: filled(f.tips).map((r) => r.text.trim()),

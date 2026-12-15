@@ -72,3 +72,10 @@ describe('moveRow', () => {
     expect(moveRow(['a', 'b'], 0, -1)).toEqual(['a', 'b'])
   })
 })
+
+describe('tried status', () => {
+  it('sends null when not set and the chosen value otherwise', () => {
+    expect(toRequest(valid()).tried).toBeNull()
+    expect(toRequest({ ...valid(), tried: 'FINAL' }).tried).toBe('FINAL')
+  })
+})

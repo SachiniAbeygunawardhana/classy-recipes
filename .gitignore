@@ -43,3 +43,6 @@ src/main/resources/static/
 .env.*
 .localdb/
 *.tsbuildinfo
+
+# Photos of the handwritten recipe book: private, never published
+book-photos/

@@ -7,8 +7,8 @@
 
 ## Built so far
 - Backend (`src/main/java/.../cookingrecipes`): `recipe/` (entity, CRUD+search API, slugs), `auth/` (security, login, rate limit), `importer/` (JSON import, admin endpoints), `web/SpaConfig` (SPA fallback), `common/` (problem-detail errors).
-- DB: Flyway `V1__recipes.sql` (recipe, ingredient/step/tip tables, import_log). Local H2 in `.localdb/`.
-- API complete for recipes, photos, auth, admin import/dummy delete. Tests: 14 backend (MockMvc) + 10 frontend (Vitest, `src/recipeForm.test.ts`); `./mvnw package` runs both.
+- DB: Flyway V1 (recipe, ingredient/step/tip, import_log), V2 photos, V3 `tried` + `needs_check` + `recipe_check_note`. Local H2 in `.localdb/`.
+- API complete for recipes, photos, auth, admin import/dummy delete, to-check. Tests: 21 backend (MockMvc) + 11 frontend (Vitest, `src/recipeForm.test.ts`); `./mvnw package` runs both.
 - Photos: `photo/` package, `V2__photos.sql`; JDBC `PhotoStorage` (bytea), server re-encodes to JPEG 1600px + 480px thumb, max 5, cached 1 yr. Browser resizes first (`imageResize.ts`).
 - Owner UI: `/login`, `/new`, `/recipes/:slug/edit` (`EditRecipePage`, `ListEditor` with reorder/headings/paste-many, `PhotoManager`, `ConfirmDialog`); `auth.tsx` context; header shows Log in when logged out.
 - Frontend (`frontend/src`): Home (hero+search, category cards, recently added), Category, Search, Recipe (stats, sticky ingredients on desktop, tick steps, keep-screen-on, print, YouTube).
@@ -25,7 +25,10 @@
 - Backups: `.github/workflows/backup.yml` weekly pg_dump (postgres:18 image) → Actions artifact, 90 days; needs repo secret `DATABASE_URL`; re-enables itself each run (public repo 60-day pause). Hugging Face ruled out (Docker Spaces need paid plan). Render asks a $1 card check: owner to use a low-limit/virtual card.
 - Live: https://classy-recipes.onrender.com. Keep-awake: UptimeRobot → `GET /api/ping` (no DB) every 5 min; also Render health check (`/api/categories` hit the DB). DEPLOY.md §6.
 - Slug kept on title edit; Sinhala-only title → `recipe-<id>`.
-- Importer: each file once (import_log) + skip if title exists.
+- Importer: each file once (import_log) + skip if title exists. Non-dummy imports → `needs_check` + `unclear` as notes (owner-only `review` in RecipeResponse, `/to-check` page, CheckPanel "Mark as checked").
+- Tried status (public, F-11c): NOT_TRIED red / NEEDS_TWEAKS yellow / FINAL green / null; `tried.ts`, `TriedBadge`, pill choice in editor.
+- Book photos: owner puts them in `book-photos/` (gitignored), Claude reads from there; batches of ~10.
 
 ## Next (milestones in REQUIREMENTS.md §7)
-- M3: PWA (manifest, service worker, offline), polish. M4: Dockerfile + Render/Neon deploy. M5: real recipes.
+- **M5 in progress**: to-check list + tried status built (2026-12-15). Next: owner adds photos to `book-photos/`, Claude transcribes batch 1, then removes dummies (`DELETE /api/admin/dummy`).
+- M3 (optional): PWA (manifest, service worker, offline).

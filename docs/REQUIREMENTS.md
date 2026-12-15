@@ -55,6 +55,7 @@ Priority: **M** = must, **S** = should, **C** = could.
 | F-11 | Created / updated dates | Set by the system. | S |
 | F-11a | Photos | Optional, 0–5 per recipe; the first one is the cover shown in lists. JPEG/PNG/WebP/HEIC, resized before upload. Recipes without photos show a category placeholder. | M |
 | F-11b | Language | Any text field may be Sinhala, English or mixed. It is shown and searched exactly as written; the site's own labels stay in English. | M |
+| F-11c | Tried status | Optional, set by the owner in the editor: Not tried yet (red), Tried, needs tweaks (yellow), Tried & finalized (green), or not set. Shown to everyone on the recipe page and on recipe cards, as a coloured dot plus text (never colour alone). | M |
 
 ### 4.3 Browsing & reading
 | ID | Requirement | P |
@@ -85,6 +86,8 @@ Priority: **M** = must, **S** = should, **C** = could.
 | F-27 | An importer loads those files into the database; re-running it doesn't create duplicates. | M |
 | F-28 | Dummy recipes are flagged and can all be removed at once. | M |
 | F-28a | Recipes are transcribed in the language they're written in; Claude never translates unless asked. | M |
+| F-28b | "To check" list (owner only): every recipe imported from the book starts on it, with Claude's `[?]` notes. Each recipe shows those notes and a "Mark as checked" button that removes it from the list and offers the next one. Editing doesn't take a recipe off the list. Visitors never see the list or the notes. | M |
+| F-28c | Owner keeps the book photos in `book-photos/` on the laptop (ignored by Git, never published), copied to a personal cloud drive as a backup of the book itself. | S |
 
 ## 5. Non-functional requirements
 | ID | Area | Requirement |

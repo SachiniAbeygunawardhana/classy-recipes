@@ -29,4 +29,6 @@ public interface RecipeRepository extends JpaRepository<Recipe, Long> {
     List<Object[]> countByCategory();
 
     List<Recipe> findByDummyTrue();
+
+    List<Recipe> findByNeedsCheckTrueOrderByTitle();
 }

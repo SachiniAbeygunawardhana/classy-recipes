@@ -41,6 +41,13 @@ public class Recipe {
     @Column(nullable = false)
     private boolean dummy;
 
+    @Enumerated(EnumType.STRING)
+    @Column(length = 20)
+    private TriedStatus tried;
+
+    @Column(name = "needs_check", nullable = false)
+    private boolean needsCheck;
+
     @Column(name = "created_at", nullable = false)
     private OffsetDateTime createdAt;
 
@@ -63,6 +70,12 @@ public class Recipe {
     @OrderColumn(name = "position")
     @Column(name = "text", nullable = false, length = 1000)
     private List<String> tips = new ArrayList<>();
+
+    @ElementCollection
+    @CollectionTable(name = "recipe_check_note", joinColumns = @JoinColumn(name = "recipe_id"))
+    @OrderColumn(name = "position")
+    @Column(name = "text", nullable = false, length = 1000)
+    private List<String> checkNotes = new ArrayList<>();
 
     @PrePersist
     void onCreate() {
@@ -93,9 +106,14 @@ public class Recipe {
     public void setYoutubeUrl(String youtubeUrl) { this.youtubeUrl = youtubeUrl; }
     public boolean isDummy() { return dummy; }
     public void setDummy(boolean dummy) { this.dummy = dummy; }
+    public TriedStatus getTried() { return tried; }
+    public void setTried(TriedStatus tried) { this.tried = tried; }
+    public boolean isNeedsCheck() { return needsCheck; }
+    public void setNeedsCheck(boolean needsCheck) { this.needsCheck = needsCheck; }
     public OffsetDateTime getCreatedAt() { return createdAt; }
     public OffsetDateTime getUpdatedAt() { return updatedAt; }
     public List<IngredientLine> getIngredients() { return ingredients; }
     public List<String> getSteps() { return steps; }
     public List<String> getTips() { return tips; }
+    public List<String> getCheckNotes() { return checkNotes; }
 }

@@ -55,6 +55,8 @@ export const api = {
     return request<RecipeSummary[]>('GET', `/api/recipes?${qs}`)
   },
   recipe: (slug: string) => request<Recipe>('GET', `/api/recipes/${enc(slug)}`),
+  toCheck: () => request<RecipeSummary[]>('GET', '/api/admin/to-check'),
+  markChecked: (slug: string) => request<Recipe>('POST', `/api/recipes/${enc(slug)}/checked`),
   createRecipe: (body: RecipeRequest) => request<Recipe>('POST', '/api/recipes', body),
   updateRecipe: (slug: string, body: RecipeRequest) => request<Recipe>('PUT', `/api/recipes/${enc(slug)}`, body),
   deleteRecipe: (slug: string) => request<void>('DELETE', `/api/recipes/${enc(slug)}`),
