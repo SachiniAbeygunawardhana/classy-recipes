@@ -1,0 +1,25 @@
+{
+  "title": "Rose Syrup",
+  "category": "BEVERAGES",
+  "ingredients": [
+    "sugar 2 cups",
+    "water 250 ml (1 cup)",
+    "rose essense 1/2 tsp",
+    "colouring (red)",
+    "lemon 1/4 tsp"
+  ],
+  "steps": [
+    "Combine sugar, water and heat with low – medium heat (12-15 mins).",
+    "1 thread [?] (if it sticks btwn 2 fingers it's ready).",
+    "Add lemon (to prevent sugar from [?]).",
+    "Let it cool. After cooling, you will [?] it hard to stir.",
+    "Add coloring & rose essence."
+  ],
+  "unclear": [
+    "Step 2: the first word is written over — read as \"1 thread\".",
+    "Step 3: the last word is unclear (\"crystallising\"?).",
+    "Step 4: a word seems missing in \"you will [find] it hard to stir\".",
+    "Rose essence was 6 drops (crossed out) → 1/2 tsp."
+  ],
+  "dummy": false
+}

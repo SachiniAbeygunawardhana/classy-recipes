@@ -1,0 +1,31 @@
+{
+  "title": "Yellow Rice",
+  "category": "RICE",
+  "servings": 5,
+  "ingredients": [
+    "samba rice (2½ for 5 poeple)",
+    "එනසාල් 2",
+    "කරාබු නැටි 1",
+    "onions 1/2 (chopped)",
+    "ginger 1 cm",
+    "salt",
+    "coconut milk (3½ coconuts) (same portion of දියකිරි & මිටිකිරි [?])",
+    "කහ pinch",
+    "margarin 1 tbsp",
+    "රම්පෙ"
+  ],
+  "steps": [
+    "Fry margarin, රම්පෙ, onions, එනසාල්, කරාබු නැටි & ginger.",
+    "Put rice mixed with salt & කහ.",
+    "Put coconut milk instead of water."
+  ],
+  "unclear": [
+    "In the book the steps use numbers (\"fry 1,2,3,4,8\", \"rice mixed with 6,7\"). I replaced the numbers with the ingredient names.",
+    "Sinhala words read as: එනසාල් 2, කරාබු නැටි 1, කහ, රම්පෙ. Please confirm.",
+    "Coconut milk note: read as \"same portion of දියකිරි & මිටිකිරි\" — please check the second word.",
+    "A small Sinhala note between \"salt\" and \"coconut milk\" is too faint to read [?].",
+    "There is an \"X\" next to the coconut milk line. Should anything change there?",
+    "\"2½\" for the rice: the unit isn't written (cups?)."
+  ],
+  "dummy": false
+}

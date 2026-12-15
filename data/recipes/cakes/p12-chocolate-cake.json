@@ -1,0 +1,24 @@
+{
+  "title": "Chocolate Cake",
+  "category": "CAKES",
+  "ingredients": [
+    "flour 215 g / 210 g",
+    "cocapowder 35 g / 40 g",
+    "eggs 4",
+    "sugar 250 g",
+    "butter 250 g",
+    "freshmilk 3/4 cup (3 tbsp)",
+    "baking powder 2 tsp",
+    "baking soda 1/2 tsp",
+    "vanila 2 tsp"
+  ],
+  "steps": [
+    "Amma's oven: 170°C, 1 hr – 1:10 hr."
+  ],
+  "unclear": [
+    "Page 12 (\"Cake\") has no mixing method, only the oven note. Add the steps if you like.",
+    "Flour was 200 g (crossed out) → 215 g / 210 g. Cocoa was 50 g (crossed out) → 35 g / 40 g.",
+    "Fresh milk: \"3/4 cup (3 tbsp)\" — please confirm what the 3 tbsp means."
+  ],
+  "dummy": false
+}

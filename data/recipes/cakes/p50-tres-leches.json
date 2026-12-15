@@ -1,0 +1,40 @@
+{
+  "title": "Tres Leches",
+  "category": "CAKES",
+  "description": "Cake (500 g tray).",
+  "ingredients": [
+    "# Cake",
+    "flour 100 g",
+    "salt 1/4 tsp",
+    "baking powder 1 1/2 tsp",
+    "egg whites 4",
+    "egg yolk 4",
+    "sugar 160 g",
+    "vanila 1 tsp",
+    "fresh milk 70 ml",
+    "# Milk mixture",
+    "evaporated milk (/ vanila flavoured milk) 180 ml",
+    "condensed milk 50 ml",
+    "heavy cream (/ fresh milk) 180 ml",
+    "# Topping",
+    "whipping cream"
+  ],
+  "steps": [
+    "Mix flour, salt, baking powder.",
+    "Beat egg whites till stiff peaks.",
+    "Beat egg yolk, sugar, vanila till pale yellow color (2 mins).",
+    "Fold the flour mix & the yolk mix gently.",
+    "Add fresh milk.",
+    "Add egg whites gradually.",
+    "Bake 180°C (20-30) mins.",
+    "Pour the milk mixture over the cake.",
+    "Topping – whipping cream."
+  ],
+  "unclear": [
+    "Steps used numbers (\"fold 1 & 3\"); I wrote them out.",
+    "Step 8 (pouring the milk mixture over the cake) isn't written in the book; I added it. Remove it if you do it differently.",
+    "Heavy cream amount is overwritten (read as 180 ml). Bake time start number is overwritten (20?).",
+    "Page number read as 50 (circled)."
+  ],
+  "dummy": false
+}

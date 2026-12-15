@@ -1,0 +1,45 @@
+{
+  "title": "Devilled Chicken",
+  "category": "MAINS",
+  "ingredients": [
+    "# Marinate chicken",
+    "chicken",
+    "tarmeric",
+    "lime",
+    "pepper",
+    "salt",
+    "garlic paste",
+    "paprika (optional)",
+    "# Devilled",
+    "oil",
+    "curry leaves",
+    "capsicum",
+    "රම්පෙ",
+    "garlic paste",
+    "කෑලි මිරිස්",
+    "pepper",
+    "salt",
+    "tomato sauce",
+    "soya sause",
+    "water (optional)",
+    "sugar (optional)",
+    "onion (ලොකුවට කපලා / [?] කපලා)"
+  ],
+  "steps": [
+    "Marinate the chicken with tarmeric, lime, pepper, salt, garlic paste, paprika (optional).",
+    "Heat oil.",
+    "Add curry leaves, capsicum, රම්පෙ, garlic paste.",
+    "Add කෑලි මිරිස්, pepper, salt.",
+    "Add tomato sauce, soya sause, water (optional).",
+    "Add sugar (optional).",
+    "Add onion.",
+    "Add chicken."
+  ],
+  "unclear": [
+    "The book numbers each ingredient (1–7) to show the order; I turned the numbers into steps.",
+    "Cinnamon (2) is crossed out, so I left it out.",
+    "Onion: the note in brackets is partly crossed out (\"ලොකුවට කපලා / … & … කපලා\").",
+    "The chicken is presumably fried/cooked after marinating — not written. No amounts in the book."
+  ],
+  "dummy": false
+}

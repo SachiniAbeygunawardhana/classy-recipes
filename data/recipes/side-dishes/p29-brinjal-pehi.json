@@ -1,0 +1,29 @@
+{
+  "title": "Brinjal Pehi",
+  "category": "SIDE_DISHES",
+  "ingredients": [
+    "බටු",
+    "කහ",
+    "ලුණු",
+    "රතු ලූනු / බී ලූනු",
+    "අමුමිරිස්",
+    "උම්බලකඩ",
+    "සුදු ලූනු",
+    "තුනපහ කුඩු පොඩ්ඩක්",
+    "මිරිස් කුඩු පොඩ්ඩක්",
+    "මිටි කිරි [?] මේස හැඳි 2 ක් 3 ක්"
+  ],
+  "steps": [
+    "කහ, ලුණු තවලා [?] බටු ටික මිරිකලා අරන් deep fry කරන්න.",
+    "රතු ලූනු / බී ලූනු, අමුමිරිස්, උම්බලකඩ, සුදු ලූනු, තුනපහ කුඩු පොඩ්ඩක්, මිරිස් කුඩු පොඩ්ඩක්, මිටි කිරි [?] මේස හැඳි 2 ක් 3 ක් දාල අඩු ගින්දරේ තැම්බෙන්න දෙන්න.",
+    "බටු ටික දාලා හොඳට පෙරලලා වලංදෙ [?] අඩියට තද කරලා ලා ගින්දරේ පොඩ්ඩක් වෙලා වහල තියන්න. (බොහොම [?] වෙලාවයි [?])"
+  ],
+  "unclear": [
+    "Title read as \"Brinjal Pehi\".",
+    "Step 1: the word after \"තවලා\" (තියලා?).",
+    "\"මිටි කිරි\" — a word before it is crossed out; please confirm the reading.",
+    "Step 3: \"වලංදෙ\" and the words in the brackets at the end.",
+    "Ingredients have no amounts in the book; I listed them from the method."
+  ],
+  "dummy": false
+}

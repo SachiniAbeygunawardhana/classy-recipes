@@ -1,0 +1,39 @@
+{
+  "title": "Sweet Corn",
+  "category": "SNACKS",
+  "description": "Four flavour options.",
+  "ingredients": [
+    "sweet corn",
+    "# Option 1",
+    "butter 1 tsp",
+    "salt",
+    "pepper 1/2 tsp",
+    "# Option 2",
+    "butter 1/2 tsp",
+    "cheese 1/2 cube",
+    "corriander – 1 tsp",
+    "green chilli – 1/2 chopped",
+    "salt",
+    "# Option 3",
+    "butter 1 tsp",
+    "red chilli 1/4 tsp",
+    "masala 1/4 tsp",
+    "# Option 4",
+    "butter",
+    "milk",
+    "meyoneese",
+    "cheese",
+    "salt",
+    "pepper"
+  ],
+  "steps": [
+    "Mix the cooked sweet corn with the ingredients of one option."
+  ],
+  "unclear": [
+    "No method is written; I added one general step (\"cooked\" is my assumption).",
+    "Option 1: amounts for butter and pepper are crossed out and rewritten (1 tsp, 1/2 tsp). \"meyoneese, milk, cheese\" next to it are crossed out.",
+    "Option 4 has a tick (✓) — the favourite? The title also has a tick.",
+    "Page number isn't written; it comes after page 44, so I named the file p45. Category guessed as Snacks."
+  ],
+  "dummy": false
+}

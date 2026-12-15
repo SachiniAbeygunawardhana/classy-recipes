@@ -1,0 +1,44 @@
+{
+  "title": "කොණ්ඩ කැවුම්",
+  "category": "SNACKS",
+  "ingredients": [
+    "coconut treacle 1/2 cup + 1/4 cup",
+    "wet rice flour 200 g",
+    "plain flour 200 g",
+    "water 1 cup",
+    "salt pinch (about 1/4 tsp)",
+    "cumin seeds (සූදුරු) 1/2 tsp",
+    "fennel seeds (මාදුරු) 1/2 tsp",
+    "sugar 100 g"
+  ],
+  "steps": [
+    "කැකුළු හාල් 500 g හෝදලා පෙඟෙන්න තියන්න (1½ hr). ඊට වඩා තියන්න එපා.",
+    "හාල් grind කරගන්න.",
+    "[?] හලලා ගන්න.",
+    "Mix coconut treacle, water, sugar (සීනි grind කරල ගන්න).",
+    "Mix salt, cumin seeds, fennel seeds.",
+    "Mix wet rice flour.",
+    "Mix plain flour.",
+    "[?] 2 tsp විතර දාන්න.",
+    "හාල් කොටා [?] ගන්න නම් තියන්න ඕන නෑ. කොටල පැය 2 ක් [?] නම් [?] ½ hr වගේ තියන්න.",
+    "තෙල් රත් කරගන්න (තාච්චියෙන් ½ ක් [?]).",
+    "Mixture එක [?] තියන්න ඕන. [?] 2 ක් ඕන. කැවුම [?].",
+    "Mixture එක [?] තියාගන්න. ගොඩක් [?] වැඩි උනොත් කැවුම [?] එන්නෙ නෑ. [?]",
+    "කිරි [?] ගොඩක් [?] කරන්න එපා. [?]",
+    "වතුර 1/2 cup ට [?] දාන්න එපා. Mixture එකේ thickness බල බල gradually add කරන්න."
+  ],
+  "tips": [
+    "For 15–20 kavum: coconut treacle 1¼ cup, wet rice flour 250 g, plain flour 250 g, water 1/2 cup, salt 1/4 tsp. Cumin, fennel and sugar are crossed (x x) in that column."
+  ],
+  "unclear": [
+    "Pages 20–21 are mostly Sinhala and some words are hard to read: every [?] in the steps is a word or phrase I couldn't read with confidence. Please check all the Sinhala steps against the book.",
+    "Steps used ingredient numbers (\"mix 1, 4, 8\", \"mix 5, 6, 7\", \"mix 2\", \"mix 3\"); I replaced them with the names.",
+    "Step 3: the underlined words before \"හලලා ගන්න\" (fine sieve?).",
+    "Step 8: the words before \"2 tsp විතර දාන්න\".",
+    "Steps 9–13 (page 21): several Sinhala words uncertain; the circled note about the oil is partly crossed out.",
+    "Coconut treacle: \"1/2\" is written over, then \"+ 1/4 cup\".",
+    "Right-hand column \"(15–20) nos\": water reads \"1/2 cup\" with a small \"2\" next to it — please confirm.",
+    "Page 19 is missing between page 18 and this page (20). Was it blank?"
+  ],
+  "dummy": false
+}

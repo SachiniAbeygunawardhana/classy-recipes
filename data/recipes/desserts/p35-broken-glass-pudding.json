@@ -1,0 +1,34 @@
+{
+  "title": "Broken Glass Pudding",
+  "category": "DESSERTS",
+  "description": "Enough for my glass casserol.",
+  "ingredients": [
+    "# Motha gelatin",
+    "red – 100 g + වතුර 375 ml + 1 tsp gelatin",
+    "yellow – same",
+    "green – same",
+    "# Milk layer",
+    "geladine 6 tsp",
+    "milk powder 8 tbsp",
+    "hot water 500 ml",
+    "fresh milk 250 ml",
+    "sugar 5 tbsp"
+  ],
+  "steps": [
+    "Geladine 6 tsp normal water [?] දිය කරන්න.",
+    "Milk powder + hot water + sugar.",
+    "නිවෙන්න [?] ඇරලා geladine & milk mixture mix කරන්න.",
+    "Add fresh milk."
+  ],
+  "tips": [
+    "Or (no fresh milk): geladine 6 tsp, milk powder 12 tbsp, hot water 750 ml, sugar 5 tbsp."
+  ],
+  "unclear": [
+    "Motha jelly water: 400 ml crossed out → 375 ml.",
+    "Geladine and milk powder amounts are overwritten (read as 6 tsp and 8 tbsp).",
+    "Step 1: a word after \"normal water\" is crossed out and the Sinhala after it is unclear.",
+    "Step 3 says \"mix 1 + 2\"; I wrote it out. The first Sinhala word is uncertain.",
+    "No steps for the jelly cubes or setting time. The page has a tick (✓) — tried?"
+  ],
+  "dummy": false
+}

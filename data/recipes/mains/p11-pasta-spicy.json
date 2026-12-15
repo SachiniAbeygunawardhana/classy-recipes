@@ -1,0 +1,33 @@
+{
+  "title": "Pasta - spicy",
+  "category": "MAINS",
+  "ingredients": [
+    "olive oil / coconut oil",
+    "garlic paste",
+    "chicken (chopped)",
+    "salt",
+    "chilli flakes",
+    "onion",
+    "curry leaves",
+    "chilli powder",
+    "curry powder",
+    "tomato paste",
+    "fresh cream",
+    "fresh milk",
+    "pasta 1 cup [?]",
+    "cheddar cheese (grated)",
+    "pepper"
+  ],
+  "steps": [
+    "Boil the pasta.",
+    "Chop onions, curry leaves, garlic paste.",
+    "Add to oil in the given order."
+  ],
+  "unclear": [
+    "The book numbers the ingredients in circles (the order to add them). I listed them in that circled order, so \"the given order\" is the list order here.",
+    "Pasta amount: the number before \"cup\" is written over — read as 1 cup.",
+    "The olive oil line has an overwritten circle number; I put it first because things are added to the oil.",
+    "No other amounts are written (the faint ones on the page show through from the next page)."
+  ],
+  "dummy": false
+}

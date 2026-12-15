@@ -1,0 +1,19 @@
+{
+  "title": "Sugar Syrup",
+  "category": "CAKES",
+  "description": "Akka's recipe.",
+  "tried": "NOT_TRIED",
+  "ingredients": [
+    "sugar 2 tbsp",
+    "water 1/2 cup",
+    "cinnamon stick"
+  ],
+  "steps": [
+    "Double boil sugar & water.",
+    "Take it out, add cinnamon stick & keep."
+  ],
+  "unclear": [
+    "The book says \"did not try\", so I set it to Not tried yet."
+  ],
+  "dummy": false
+}

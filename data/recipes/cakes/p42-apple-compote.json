@@ -1,0 +1,23 @@
+{
+  "title": "Apple Compote",
+  "category": "CAKES",
+  "description": "For 500 g x 2 cake.",
+  "tried": "FINAL",
+  "ingredients": [
+    "apples 2 1/2",
+    "sugar 3 tbsp",
+    "water"
+  ],
+  "steps": [
+    "Peel the apples.",
+    "Cut into chunks.",
+    "Use a nonstick pan.",
+    "Add 3 tbsp of sugar, & water.",
+    "Use the syrup to wet the cake."
+  ],
+  "unclear": [
+    "The book says \"tried, came out nicely\", so I set it to Tried & finalized. Change it if that's wrong.",
+    "Cooking time isn't written. Amount of water isn't written."
+  ],
+  "dummy": false
+}

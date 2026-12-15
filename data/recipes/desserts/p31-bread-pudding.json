@@ -1,0 +1,28 @@
+{
+  "title": "Bread Pudding",
+  "category": "DESSERTS",
+  "ingredients": [
+    "සීනි 50 g",
+    "බිත්තර 3",
+    "fresh milk 500 ml",
+    "vanilla",
+    "bread slices 3 or 4",
+    "dates / raisins 25 g",
+    "butter"
+  ],
+  "steps": [
+    "Heat milk & add sugar.",
+    "Beat the eggs & mix to milk.",
+    "Add vanilla.",
+    "Apply butter on bread slices.",
+    "Apply butter on the dish.",
+    "Spread bread & dates / raisins on the dish, add milk mixture.",
+    "Squeeze."
+  ],
+  "unclear": [
+    "No baking/steaming time or temperature is written. Please add it.",
+    "Bread slices: \"3 [crossed] or 4\".",
+    "Butter isn't in the ingredient list; I added it from the steps (no amount)."
+  ],
+  "dummy": false
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Lava Cake",
+  "category": "CAKES",
+  "description": "Enough for 4 cups.",
+  "ingredients": [
+    "dark chocolate 1/4 cup",
+    "all purpose flour 1/2 cup",
+    "cocoa powder 1/4 cup",
+    "powdered sugar 1/2 cup",
+    "baking powder 1 tsp",
+    "melted butter 1/4 cup",
+    "vanilla 1 tsp",
+    "milk 3/4 cup",
+    "oil / butter (to grease)"
+  ],
+  "steps": [
+    "Mix flour, cocoa powder, powdered sugar, baking powder and sieve.",
+    "Add melted butter, vanilla, and milk (gradually) and whisk (no need to beat).",
+    "Melt the dark chocolate and refrigerate for 5 minutes.",
+    "Grease the cup with oil / butter.",
+    "Pour batter 3/4 cup. Put a ball of melted choc in the middle. Fill the cup with batter. Tap slightly to set.",
+    "Bake 180°C for 15 mins in a preheated oven in a water bowl."
+  ],
+  "tips": [
+    "To reheat refregrated ones → air fryer, 120°C → 10 mins."
+  ],
+  "unclear": [
+    "Steps used ingredient numbers (mix 2, 3, 4, 5 / add 6, 7, 8 / melt 1); I replaced them with names.",
+    "\"in a water bowl in the …\" — the end of the line is hidden by the ProMate logo.",
+    "The title has a tick (✓) — tried?"
+  ],
+  "dummy": false
+}

@@ -1,0 +1,31 @@
+{
+  "title": "Baked Chicken (Chinese)",
+  "category": "MAINS",
+  "ingredients": [
+    "chicken legs – 2 kg",
+    "ginger garlic paste",
+    "soy sauce (for 2 kg of chicken – 6 tbsp)",
+    "oyster sauce (4 tbsp)",
+    "tomato sauce (3 tbsp)",
+    "sugar (4 tsp)",
+    "salt",
+    "chilli flakes",
+    "pepper powder",
+    "some oil"
+  ],
+  "steps": [
+    "Marinate chicken with the paste (keep some aside).",
+    "Keep 2-3 hrs.",
+    "Preheat 250°C.",
+    "Bake 1 side for 15 min 250°C. Other side 180°C.",
+    "Boil the kept paste with more oyster sauce & tomato sauce.",
+    "Put the [?] on the chicken while serving."
+  ],
+  "unclear": [
+    "Title is faint (gold pen): read as \"Baked Chicken (Chinese)\". Please confirm.",
+    "Step 6: a word is missing after \"Put the\" (probably the sauce from step 5).",
+    "Step 3: \"15 mins\" is crossed out after \"preheat\", so I left it out.",
+    "Step 4: no time is written for the other side."
+  ],
+  "dummy": false
+}

@@ -27,8 +27,8 @@
 - Slug kept on title edit; Sinhala-only title → `recipe-<id>`.
 - Importer: each file once (import_log) + skip if title exists. Non-dummy imports → `needs_check` + `unclear` as notes (owner-only `review` in RecipeResponse, `/to-check` page, CheckPanel "Mark as checked").
 - Tried status (public, F-11c): NOT_TRIED red / NEEDS_TWEAKS yellow / FINAL green / null; `tried.ts`, `TriedBadge`, pill choice in editor.
-- Book photos: owner puts them in `book-photos/` (gitignored), Claude reads from there; batches of ~10.
+- Book photos: owner puts them in `book-photos/` (gitignored), Claude reads from there. Files named `data/recipes/<cat>/pNN-<slug>.json` (NN = book page). Book spelling kept as written; book "tried/not tested" notes set `tried`.
 
 ## Next (milestones in REQUIREMENTS.md §7)
-- **M5 in progress**: to-check list + tried status built (2026-12-15). Next: owner adds photos to `book-photos/`, Claude transcribes batch 1, then removes dummies (`DELETE /api/admin/dummy`).
+- **M5 in progress**: all 46 book photos (pages 1–54) transcribed into 46 recipe files (2026-12-15), imported on deploy, all on the owner's to-check list. Pages 15, 19, 27 not in photos. Next: owner checks the list; owner deletes dummies (`DELETE /api/admin/dummy`, logged in) and then the 10 dummy files get removed from `data/recipes/`.
 - M3 (optional): PWA (manifest, service worker, offline).

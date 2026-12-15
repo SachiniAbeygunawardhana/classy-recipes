@@ -1,0 +1,27 @@
+{
+  "title": "Baked Fish",
+  "category": "MAINS",
+  "ingredients": [
+    "# Seasoning",
+    "margarin",
+    "butter",
+    "oil",
+    "pepper powder",
+    "chilli powder",
+    "salt",
+    "ginger, garlic paste"
+  ],
+  "steps": [
+    "Remove water with tissues.",
+    "Apply the paste.",
+    "Keep for [?]",
+    "Bake for 30 minutes on 200°C.",
+    "Put lime juice on the baked fish."
+  ],
+  "unclear": [
+    "Step 3 says only \"keep for\": the time is missing.",
+    "\"chilli\" has a ditto mark under \"pepper powder\", so I wrote \"chilli powder\".",
+    "No amounts are written for the seasoning, and fish itself isn't in the list."
+  ],
+  "dummy": false
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Ganache",
+  "category": "CAKES",
+  "ingredients": [
+    "# Chocolate : whipping cream (grams)",
+    "white choc – spreading 2 : 1, piping 3 : 1, whipping 1 : 1",
+    "milk choc – spreading 1.5 : 1, whipping 1.5 : 2",
+    "dark – spreading 1 : 1, piping 2 : 1, whipping 1 : 2 (0.5 : 1)"
+  ],
+  "steps": [
+    "Make sure the chocolate is fully dissolved. Strain if possible so it's easy to pipe.",
+    "Put in fridge to set."
+  ],
+  "tips": [
+    "Can use Kothmale 'fresh cream': can't keep the cake many days outside, ganache becomes sour. Cheaper than Anchor whipping cream. Doesn't whip bcs it's not a whipping cream. Use piping / spreading ratio for piping.",
+    "Anchor whipping cream: whip to some extent, but not to my expectation.",
+    "1:1 for white choc can't be piped well. Use 2:1 or 1.5:1.",
+    "Milk choc 1.5:1 is a good ratio for piping & spreading."
+  ],
+  "unclear": [
+    "No method section on page 23; I made the steps from the notes (\"put in fridge to set\", \"make sure the chocolate is fully dissolved\", \"strain if possible\").",
+    "Milk choc: piping \"3:1\" and whipping \"0.75:1\" are crossed out; whipping now reads \"1.5:2\".",
+    "Small calculations at the top of the page (\"44 → 2 …\", \"75 / 100 / 150\") left out.",
+    "Category guessed as Cakes."
+  ],
+  "dummy": false
+}

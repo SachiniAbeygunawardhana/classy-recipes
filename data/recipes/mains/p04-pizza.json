@@ -1,0 +1,50 @@
+{
+  "title": "Pizza",
+  "category": "MAINS",
+  "ingredients": [
+    "# Dough",
+    "yeast 1 tsp",
+    "sugar 1/2 tbsp",
+    "warm water 1/8 cup",
+    "flour 187.5 g",
+    "margarin 1/2 tbsp",
+    "milk 1/4 cup",
+    "salt 1/2 tsp",
+    "egg 1/2",
+    "# Tomato Concasse",
+    "ripe tomatoes 2",
+    "margarin 1 tbsp",
+    "garlic ginger 1 tbsp",
+    "salt",
+    "tomato paste 1 tbsp",
+    "# Topping",
+    "chicken / fish / prawns – marinate with pepper, lime & salt",
+    "potatoes",
+    "carrot – squares (1½ [?])",
+    "capsicum (මාළු මිරිස්) (1 large) (remove the seeds)",
+    "margarin 1 tbsp",
+    "salt",
+    "pepper",
+    "garlic ginger",
+    "onion rings",
+    "egg 1/2",
+    "mosserella cheese"
+  ],
+  "steps": [
+    "Mix yeast, sugar & warm water & keep for 20 minutes (water should be touchable).",
+    "Mix flour, margarin, egg & yeast mixer, add milk gradually & fold about 20 times until the dough is smooth.",
+    "Keep the dough covered with a wet cloth until it's risen twice of its size (2 hrs).",
+    "Tomato concasse: cross cut the top of tomatoes & boil them (blanch). Remove the peel. Put margarin, fry garlic ginger, add the smashed tomatoes, salt & finally the tomato paste.",
+    "Topping: temper in the given order. * Remove all excess liquid.",
+    "Put a oil paper – dust it using flour. Roll the dough into a circular base. Prick the base using a fork (not to be risen).",
+    "Apply tomato concasse. Put tempered vegetables & meat (don't put liquid). Put egg. Put onion rings. Put mozzarella cheese.",
+    "Preheat 180°C 10 min. Bake 180°C 20 min."
+  ],
+  "unclear": [
+    "Topping, carrot: \"(1½)\" next to \"squares\" — please confirm the amount.",
+    "Capsicum: Sinhala word read as \"මාළු මිරිස්\".",
+    "\"onion rings (½ of onion)\" in the topping list is crossed out; onion rings are listed again further down, so I kept only that one.",
+    "A small red \"PP\" is circled above \"marinate\"; left out."
+  ],
+  "dummy": false
+}

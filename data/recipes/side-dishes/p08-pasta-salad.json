@@ -1,0 +1,22 @@
+{
+  "title": "Pasta Salad",
+  "category": "SIDE_DISHES",
+  "ingredients": [
+    "pasta – cooked",
+    "chicken – steamed (optional)",
+    "onions",
+    "bell peppers / capsicum",
+    "carrot – greated",
+    "(purple cabbage)",
+    "(cucumber)",
+    "(black olives)",
+    "(tomatoes)"
+  ],
+  "steps": [
+    "Mix with mioneese & pepper."
+  ],
+  "unclear": [
+    "Category guessed as Side Dishes; change it if you prefer."
+  ],
+  "dummy": false
+}

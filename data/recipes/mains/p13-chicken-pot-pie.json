@@ -1,0 +1,42 @@
+{
+  "title": "Chicken Pot Pie",
+  "category": "MAINS",
+  "ingredients": [
+    "frozen peas 1 cup",
+    "shredded chicken 4 cups",
+    "mushroom 225 g",
+    "onion 1 (medium size)",
+    "carrots 2 (medium size)",
+    "garlic cloves 3 (large)",
+    "parsley 1/4 cup",
+    "butter 6 tbsp",
+    "all purpose flour 1/3 cup",
+    "chicken broth 2 cups",
+    "heavy whipping cream 1½ cups",
+    "salt 2 tsp",
+    "pepper 1/4 tsp"
+  ],
+  "steps": [
+    "Butter.",
+    "Onions.",
+    "Carrots (8 minutes).",
+    "Mushroom.",
+    "Garlic (5 mins).",
+    "All purpose flour (stir for 2 mins).",
+    "Chicken broth.",
+    "Whipping cream (1 min).",
+    "Salt 2 tsp.",
+    "Pepper 1/4 tsp.",
+    "Shredded chicken.",
+    "Frozen peas (1 cup).",
+    "Parsley.",
+    "Oven: pre heat 425°F. Bake 30-35 minutes."
+  ],
+  "unclear": [
+    "Steps are written in the book as the order to add things to the pan; I kept them exactly like that.",
+    "Salt (2 tsp) and pepper (1/4 tsp) appear only in the steps; I also added them to the ingredient list.",
+    "There's a \"PF\" at the bottom of the page (puff pastry?). The pie crust/topping isn't mentioned elsewhere.",
+    "Bake time: \"30\" is crossed out, then \"30-35 minutes\"."
+  ],
+  "dummy": false
+}

@@ -1,0 +1,26 @@
+{
+  "title": "කතුරුමුරුංගා කොළ මැල්ලුම",
+  "category": "SIDE_DISHES",
+  "ingredients": [
+    "කතුරුමුරුංගා කොළ",
+    "පොල්",
+    "කහ",
+    "ලුනු",
+    "රතු ලූනු",
+    "අමුමිරිස්",
+    "තෙල් චුට්ටක්",
+    "සුදු ලූනු ගෙඩියක්"
+  ],
+  "steps": [
+    "කොල ටික පොඩි වෙන්නෙ නැති වෙන්න ලියන්න [?].",
+    "ඒකට පොල්, කහ, ලුනු, රතු ලූනු, අමුමිරිස් mix කරල තියාගන්න.",
+    "තෙල් චුට්ටක් දාලා සුදු ලූනු ගෙඩියක් තලලා දාල, ඒක බැදෙනකොට කොල ටික දාල කුරුටු [?] ගාල ගන්න."
+  ],
+  "unclear": [
+    "On page 29, under Brinjal Pehi; the title is written in gold and hard to read — please confirm \"කතුරුමුරුංගා කොළ මැල්ලුම\".",
+    "Step 1: the last word (ලියන්න / කපන්න?).",
+    "Step 3: \"කුරුටු ගාල\" reading uncertain.",
+    "No amounts in the book; ingredients listed from the method."
+  ],
+  "dummy": false
+}

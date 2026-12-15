@@ -1,0 +1,24 @@
+{
+  "title": "Iced Coffee",
+  "category": "BEVERAGES",
+  "ingredients": [
+    "milk 1 l (→ milk powder 4 tbsp + water 250 ml) (→ milk 750 ml [?])",
+    "milo 3 tsp (circled in pencil: 3½)",
+    "sugar ~6 tsp",
+    "vanila 2 tsp",
+    "brandi 1 tsp",
+    "coffee 4 or 5 tsp (circled in pencil: 4)",
+    "cinnomon 1 inch",
+    "cardimom 10 (circled in pencil: 3)"
+  ],
+  "steps": [
+    "[?] No method is written in the book for this recipe."
+  ],
+  "unclear": [
+    "No method/steps on page 03. Add them, or keep the placeholder step.",
+    "Milk line has corrections: \"→ milk powder 4 tbsp + water 250 ml\" and \"→ milk 750 ml\" (the word before \"milk\" is crossed out). Please confirm what you use now.",
+    "Pencil circles: milo 3½, vanila 2, coffee 4, cardimom 3. I wrote the pen amounts with the pencil ones in brackets. Pick one if you like.",
+    "Sugar: the first amount is crossed out; read \"~6 tsp\"."
+  ],
+  "dummy": false
+}

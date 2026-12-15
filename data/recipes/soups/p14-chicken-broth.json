@@ -1,0 +1,30 @@
+{
+  "title": "Chicken Broth",
+  "category": "SOUPS",
+  "ingredients": [
+    "# Marinate chicken",
+    "chicken",
+    "salt",
+    "butter",
+    "garlic powder",
+    "black pepper",
+    "lemon zest",
+    "# Stock",
+    "onions",
+    "garlic",
+    "carrots",
+    "celery",
+    "pepper",
+    "parsley",
+    "bay leaf",
+    "chicken bones & skin"
+  ],
+  "steps": [
+    "Marinate chicken with salt, butter, garlic powder, black pepper, lemon zest. Rest for 20 minutes. Bake 165°F (keep the bones & skin for stock).",
+    "Stock – in pressure cooker: onions, garlic, carrots, celery, pepper, parsley, bay leaf (don't add salt), chicken bones & skin."
+  ],
+  "unclear": [
+    "Bake: \"165°F\" is the only number, with no time (165°F is usually the chicken's inside temperature)."
+  ],
+  "dummy": false
+}

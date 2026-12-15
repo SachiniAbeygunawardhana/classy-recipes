@@ -1,0 +1,33 @@
+{
+  "title": "Creamy Pudding",
+  "category": "DESSERTS",
+  "ingredients": [
+    "# With a small tin (390 g)",
+    "milkmade small tin 1",
+    "water 1½ (small tins)",
+    "eggs yolks 2",
+    "jelatin 1½ tbsp",
+    "vanila 1 tsp",
+    "sugar 1 tbsp [?]",
+    "# With a large tin (510 g)",
+    "milkmade large tin 1",
+    "water 1½ (large tins)",
+    "eggs yolks 3",
+    "jelatin 1½ tbsp",
+    "vanila 1½ tsp",
+    "sugar 2 tbsp"
+  ],
+  "steps": [
+    "Soak the jelatin.",
+    "Combine milkmade, water, egg yolks and cook until the egg yolks are cooked. Add sugar at the end.",
+    "Add the cooked mixture to jelatin and stir well.",
+    "Add vanila."
+  ],
+  "unclear": [
+    "The steps use the ingredient numbers (\"combine 1, 2, 3\", \"add 6\", \"add 5\"); I replaced them with the names.",
+    "Small tin: egg yolks 3 is crossed out → 2. Sugar: the first digit is written over (read as 1 tbsp).",
+    "Water \"1½\" has ditto marks under \"tin\", so I wrote \"1½ (small tins)\" / \"(large tins)\".",
+    "There's no page 15 between Chicken Broth (14) and this page (16). Was it blank?"
+  ],
+  "dummy": false
+}

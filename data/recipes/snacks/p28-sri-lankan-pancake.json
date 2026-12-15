@@ -1,0 +1,23 @@
+{
+  "title": "Sri Lankan Pancake",
+  "category": "SNACKS",
+  "ingredients": [
+    "# Batter",
+    "flour",
+    "salt",
+    "termeric powder",
+    "water",
+    "egg",
+    "# Filling",
+    "caremalized sugar",
+    "coconut",
+    "salt"
+  ],
+  "steps": [
+    "[?] No method is written in the book for this recipe."
+  ],
+  "unclear": [
+    "Page 28 has only the ingredient list (no amounts, no method). Add them, or keep the placeholder step."
+  ],
+  "dummy": false
+}

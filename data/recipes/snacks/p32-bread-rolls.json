@@ -1,0 +1,35 @@
+{
+  "title": "Bread Rolls",
+  "category": "SNACKS",
+  "ingredients": [
+    "flour 200 g",
+    "yeast 5 g",
+    "margarin 10 g",
+    "sugar 1/4 tsp",
+    "salt pinch",
+    "milk 125 ml",
+    "milk powder 1 tbsp (full)"
+  ],
+  "steps": [
+    "Flour + margarin + yeast + salt + sugar.",
+    "Add [?].",
+    "Add milk.",
+    "පිටි බෝලෙ [?] ඇදෙන [?] වගේ [?] එකක් හොඳින් අනාගන්න. (බෝලේ අතින් තද කළ විට නැවත උඩට [?] එයි.)",
+    "[?] තෙත රෙද්දකින් වසා තබන්න. පිම්බෙනවිට දෙගුණයක් විය යුතුයි.",
+    "[?] කෑලි කපාගන්න. අතින් බෝල කරන්න. Single [?], double [?].",
+    "[?] tray එකේ තියන්න. බිත්තර කහමදය [?] උඩින් ගාන්න.",
+    "දෙගුණයක් පිම්බුනාට පසු oven දාන්න."
+  ],
+  "tips": [
+    "Shapes: 1) round – dinner buns, burgers. 2) long – egg buns, sausage bun.",
+    "Fillings (page 33): 1) [?] – බිත්තර බැදුම / prawns + egg + onions + pepper / roasted chicken; [?] තෙල්; [?]. 2) [?] – [?] තෙල්; big onion [?]; sausage 1; [?]."
+  ],
+  "unclear": [
+    "Step 2 just says \"add\" (nothing after it).",
+    "Pages 32–33 Sinhala notes: many words uncertain, marked [?]. Please check against the book.",
+    "Sugar: an amount is crossed out → 1/4 tsp.",
+    "No oven temperature or time is written.",
+    "Category guessed as Snacks."
+  ],
+  "dummy": false
+}

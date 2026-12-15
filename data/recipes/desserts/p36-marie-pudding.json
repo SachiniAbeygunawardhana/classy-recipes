@@ -1,0 +1,28 @@
+{
+  "title": "Marie Pudding",
+  "category": "DESSERTS",
+  "ingredients": [
+    "Marie 1 large pack",
+    "butter / magerin 100 g",
+    "cocoa 30 g",
+    "coffee 1/4 tsp",
+    "icing sugar 170 g",
+    "egg 1"
+  ],
+  "steps": [
+    "Heat butter.",
+    "Add cocoa & cook.",
+    "Turn off heat & transfer to a bowl.",
+    "Add coffee.",
+    "Add icing sugar.",
+    "Add egg.",
+    "Beat."
+  ],
+  "unclear": [
+    "Cocoa: an amount is crossed out → 30 g.",
+    "Steps 5–6 were swapped in the book (egg / icing sugar crossed out and rewritten); I kept the corrected order.",
+    "The steps stop at \"beat\" — layering with the Marie biscuits and chilling isn't written.",
+    "The title has a tick (✓) — tried?"
+  ],
+  "dummy": false
+}

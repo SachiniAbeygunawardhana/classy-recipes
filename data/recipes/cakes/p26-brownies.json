@@ -1,0 +1,39 @@
+{
+  "title": "Brownies",
+  "category": "CAKES",
+  "description": "Recipe 1. Enough for 1 kg tray.",
+  "ingredients": [
+    "chocolate 200 g (milk chocolate 100 g, dark 100 g)",
+    "butter 225 g",
+    "sugar 250 g (170 + 80) (tried with 300 g, but it's a bit too much)",
+    "eggs (large) 3 – room temp",
+    "cocoa powder 30 g",
+    "flour 90 g",
+    "coffee 1 tsp",
+    "vanilla 1 tbsp"
+  ],
+  "steps": [
+    "Chop the chocolate.",
+    "Grind sugar.",
+    "Double boil chocolate & butter.",
+    "Pour it to cocoa powder & let it bloom.",
+    "Let it cool.",
+    "Mix sugar + eggs (beat until sugar dissolves).",
+    "Mix the egg mixture & the chocolate mixture – room temp.",
+    "Add flour, coffee & vanila.",
+    "Fold.",
+    "180°C → 35-40 minutes."
+  ],
+  "tips": [
+    "To test next time: 1) use 170 g white sugar, 80 g brown sugar. 2) use 300 g chocolate with no cocoa powder."
+  ],
+  "unclear": [
+    "Small pencil numbers next to some amounts: butter 115, cocoa 25, flour 64, coffee 1/2 (a smaller batch?). I kept the pen amounts.",
+    "Sugar: 300 g crossed out → 250 g.",
+    "Step 7 in the book is \"mix (6) & (5)\"; I wrote it out in words.",
+    "Bake time: a number before 35 is crossed out; read as 35-40 minutes.",
+    "The page says \"recipe 1\" and the next page (27) isn't in the photos. Is there a recipe 2?",
+    "The \"to test next time\" notes suggest \"Tried, needs tweaks\". Set the status if you agree."
+  ],
+  "dummy": false
+}

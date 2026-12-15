@@ -1,0 +1,48 @@
+{
+  "title": "Sri Lankan Bakery Style Gateaux Sponge",
+  "category": "CAKES",
+  "description": "1 kg. Normal butter cake 1.5 kg → rectangular 10.5 x 8.5 inch, 2 inches + 2 cupcakes. (ChatGPT recipe)",
+  "ingredients": [
+    "large eggs 8 (400 g - 440 g with shell; without shells 360-400 g)",
+    "all purpose flour 168 g",
+    "cornflour 56 g",
+    "caster sugar 240 g (80 g for yolks + 160 g for whites)",
+    "fresh milk 112 ml",
+    "vegetable oil / margarine 96 ml / 105 g",
+    "baking powder 1 1/2 tsp",
+    "vanilla 2 1/2 tsp",
+    "lemon juice 1 tsp",
+    "salt 1/4 tsp"
+  ],
+  "steps": [
+    "Separate 8 egg yorks. Mix yorks with 80 g sugar (medium speed, 2-3 mins).",
+    "Add milk, oil & vanilla (low speed).",
+    "Sift flour, cornflour, baking powder & salt. Mix gently until smooth (low speed only until combined, or a hand spatula).",
+    "Beat egg whites. Add lemon juice once foamy. Gradually add the 160 g sugar. Beat until glossy medium-stiff peaks form. Don't overbeat.",
+    "Mix 1/3 of meringue into yolk batter. Gently fold in two batches. Use spatula, not electric mixer. Stop as soon as everything is incorporated. (This is where we preserve the air to make cake light.)",
+    "Temperature – 155-160°C. Use middle rack. Start checking at 35 min; 35-45 mins. Don't open oven during first 30 mins. (Put batter only up to 2/3 of tin height.)",
+    "Cupcakes – 160-165°C, 15-20 mins, 40-45 g each."
+  ],
+  "tips": [
+    "Use oil instead of margarine to keep softness after refrigeration.",
+    "Use room temp egg – better whipping & volume.",
+    "Sift flour twice – remove lumps.",
+    "Add sugar gradually to egg whites – finer, more stable foam.",
+    "Fold gently – preserves air.",
+    "Don't overfill tin – room to rise.",
+    "Don't open oven early – cake collapse.",
+    "Don't overbake – dryness, toughness.",
+    "Stop at medium stiff peaks – meringue difficult to fold.",
+    "Don't bang the cake tin; gently tap to release large air bubbles.",
+    "Allow cake to completely cool before removing from tin.",
+    "Don't over apply sugar syrup.",
+    "Pour the batter immediately to the pan."
+  ],
+  "unclear": [
+    "Spans 3 pages without page numbers (after page 45); I named the file p46.",
+    "\"[crossed] mix yorks …\" — a word before \"mix\" is crossed out.",
+    "The top notes (1 kg / 1.5 kg butter cake / tin size / egg weights) are squeezed in; I put them in the description — please check.",
+    "\"80 g\" for the yolks is my reading (240 g − 160 g)."
+  ],
+  "dummy": false
+}

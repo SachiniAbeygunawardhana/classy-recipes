@@ -1,0 +1,31 @@
+{
+  "title": "Shrimp Pasta in tomato base",
+  "category": "MAINS",
+  "tried": "NOT_TRIED",
+  "ingredients": [
+    "spaghetti 12 oz (340 g)",
+    "shrimp (peeled) 1.5 oz",
+    "olive oil 1 tbsp",
+    "onion 1 (finely chopped)",
+    "garlic cloves 10 (minced)",
+    "tomatoes 8 (deseeded & chopped)",
+    "butter 1/4 cup",
+    "pepper flakes 1/2 tsp",
+    "lemon juice 1 tbsp",
+    "lemon zest 1 tsp",
+    "salt & pepper",
+    "parsley chopped (to garnish)",
+    "grated parmesan cheese"
+  ],
+  "steps": [
+    "Cook the pasta.",
+    "Cook shrimp (2-3 mins in olive oil).",
+    "Butter, onion, garlic, red pepper flakes, tomatoes, salt, pepper, shrimp, pasta, some water."
+  ],
+  "unclear": [
+    "The page says \"not tested yet\", so I set it to Not tried yet.",
+    "Shrimp \"1.5 oz\" seems small next to 12 oz pasta — please check (1.5 lb?).",
+    "Lemon juice / lemon zest: used once each; they aren't in the steps."
+  ],
+  "dummy": false
+}
