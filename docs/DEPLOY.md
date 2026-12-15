@@ -62,8 +62,20 @@ Where the backups are: **Actions** → **Database backup** → open a run → **
 
 Restoring (only if the database is lost): create a new, empty Neon database, then ask Claude to restore the latest backup file into it (`pg_restore --no-owner`). Then put the new connection string into Render's `DATABASE_URL` and the GitHub secret.
 
+## 6. Keep the site awake (UptimeRobot)
+Without this, the site falls asleep after 15 minutes without visitors, and the next visitor sees Render's "waking up" page with logs for about a minute.
+
+1. Go to <https://uptimerobot.com> and sign up for the **Free** plan. If it asks for a card, stop and tell Claude.
+2. Click **New monitor** and fill in:
+   - Type: **HTTP(s)**
+   - URL: `https://classy-recipes.onrender.com/api/ping`
+   - Interval: **5 minutes**
+3. Click **Create monitor**. It turns green within a few minutes. If the site ever goes down, UptimeRobot emails you.
+
+Use `/api/ping`, not the home page. It doesn't touch the database, so the database can still rest and stays within Neon's free hours.
+
 ## Good to know
-- **Free plan sleep:** after about 15 minutes without visitors, Render pauses the site. The next visit takes about a minute to wake it, and then it's fast again.
+- **Free plan sleep:** step 6 prevents it. Render gives 750 free hours a month, enough to keep exactly one free service awake all month. Don't add a second free Render service.
 - **Updates:** pushing to `main` redeploys automatically (about 5 minutes).
 - **Changing your password:** run step 2 again and paste the new hash into Render → your service → **Environment** → `ADMIN_PASSWORD_HASH` → **Save** (it redeploys).
 - **Dummy recipes** are imported on the first start. Remove them later with the owner-only `DELETE /api/admin/dummy` (Claude can do this for you once the real recipes are in).

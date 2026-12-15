@@ -93,12 +93,13 @@ Priority: **M** = must, **S** = should, **C** = could.
 | N-2 | Installable | PWA: home-screen icon, opens full-screen, recently viewed recipes readable offline. |
 | N-3 | Performance | Recipe page usable in < 2s on a mid-range phone over 4G. |
 | N-4 | Security | HTTPS only. Password stored as a bcrypt hash, never in the repo. All writes need an authenticated session and a CSRF token. Login rate-limited. |
-| N-5 | Data safety | Daily database backups (hosting provider) plus the `data/recipes/` files as a second copy of the book. |
+| N-5 | Data safety | Automatic weekly backup of the whole database (recipes + photos), stored outside the database host and kept ≥ 90 days. It needs no action from the owner, keeps running through months without commits, and restores to any Postgres. Failures notify the owner. The database host's short restore history and the `data/recipes/` files are extra copies. |
 | N-6 | Accessibility | WCAG 2.1 AA basics: semantic HTML, labels on form fields, contrast, keyboard use. |
 | N-7 | Cost | Runs on free or very low-cost hosting (personal project). |
 | N-8 | Maintainability | One deployable unit; automated tests for the API and validation rules. |
 | N-9 | Browsers | Latest Chrome, Safari (iOS), Edge, Firefox. |
 | N-10 | Sinhala | Sinhala text renders correctly on all supported browsers (bundled Noto Sans Sinhala font, downloaded only when Sinhala text is on the page). |
+| N-11 | Availability | Visitors never see the host's "waking up" page or logs: the site stays awake on the free plan without keeping the database awake (free compute hours). |
 
 ## 6. Success measures
 - All recipes from the book are on the site, each checked by the owner.
@@ -119,7 +120,8 @@ Priority: **M** = must, **S** = should, **C** = could.
 | Risk / assumption | Mitigation |
 |---|---|
 | Handwriting may be hard to read | `[?]` markers + owner review list per batch |
-| Free hosting may sleep when idle (slow first load) | Acceptable for personal use; PWA cache softens it |
+| Free hosting sleeps when idle (slow first load, host's wake-up page) | External uptime monitor pings a DB-free endpoint every 5 min (N-11); PWA cache later |
+| A free service loses data or changes its terms | Weekly off-site backups (N-5); the dump restores to any Postgres host |
 | Single owner account; lost password | Reset by changing an environment variable on the host |
 | Sinhala handwriting is harder to transcribe accurately | Same `[?]` review; owner checks every Sinhala recipe |
 | Photos fill the free database (0.5 GB) | Photos resized to ~250 KB → room for ~1,500; storage can move to object storage later |

@@ -48,6 +48,13 @@ class RecipeApiTest {
     }
 
     @Test
+    void pingAnswersWithoutLogin() throws Exception {
+        mvc.perform(get("/api/ping"))
+                .andExpect(status().isOk())
+                .andExpect(content().string("ok"));
+    }
+
+    @Test
     void writesNeedLogin() throws Exception {
         mvc.perform(post("/api/recipes").with(csrf()).contentType(MediaType.APPLICATION_JSON).content(VALID))
                 .andExpect(status().isUnauthorized());

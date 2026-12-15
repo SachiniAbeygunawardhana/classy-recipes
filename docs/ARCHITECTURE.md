@@ -29,8 +29,9 @@ flowchart LR
       FW["Flyway migrations"]
     end
     DB[("PostgreSQL<br/>(H2 file DB in local dev)")]
-    BK["Daily backups (Neon)"]
   end
+  GA["GitHub Actions<br/>weekly pg_dump → artifact (90 days)"] -->|read| DB
+  UR["Uptime monitor<br/>GET /api/ping every 5 min"] -->|HTTPS| SEC
 
   P & D -->|HTTPS| SEC
   SEC --> S
@@ -174,9 +175,13 @@ cooking-recipes/
 ## 7. Deployment
 Build: `Dockerfile` (multi-stage: JDK + Maven + Node build → JRE runtime, non-root, ~350 MB, ~180 MB RAM). Render builds it from `main` using `render.yaml`. Config through env vars: `DATABASE_URL` (Neon `postgresql://` string accepted as is), `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH` (`java -jar app.jar hash-password`), `REMEMBER_ME_KEY`. Step-by-step: [DEPLOY.md](DEPLOY.md).
 
+**Backups:** `.github/workflows/backup.yml` runs weekly and on demand. It runs `pg_dump --format=custom` from the `postgres:18` image (works with older servers), checks the file with `pg_restore --list`, and uploads it as an Actions artifact kept 90 days. Needs repo secret `DATABASE_URL`. Public repos pause scheduled workflows after 60 days without commits, so each run re-enables its own workflow through the API (no commits, so no redeploys). Restore: `pg_restore --no-owner` into an empty database, then point `DATABASE_URL` at it. Signed-in GitHub users can download a public repo's artifacts; acceptable because the DB holds only public content (no passwords or sessions).
+
+**Keep-awake:** Render free instances sleep after 15 min idle and then show Render's wake-up page. An external uptime monitor (UptimeRobot) calls `GET /api/ping` every 5 min. `/api/ping` never touches the database, so Neon still suspends when nobody uses the site. It is also Render's health check path, because `/api/categories` would query the DB on every check. One always-on service uses ~744 of the 750 free instance hours a month, so this works for one free service only.
+
 | Option | Cost | Notes |
 |---|---|---|
-| **Render (web service) + Neon (Postgres)** — ✅ *chosen* | Free tiers | Easiest; app sleeps when idle (~30–50s first load). Neon keeps data and has backups. |
+| **Render (web service) + Neon (Postgres)** — ✅ *chosen* | Free tiers | Easiest; sleeps when idle unless pinged (see Keep-awake). Neon keeps data; weekly off-site backups via GitHub Actions. Render needs a card for a $1 verification. |
 | Fly.io / Railway + their Postgres | ~US$5/month | Always on, faster. |
 | Your own VPS + Docker Compose | ~US$5/month | Most control; you manage updates and backups. |
 

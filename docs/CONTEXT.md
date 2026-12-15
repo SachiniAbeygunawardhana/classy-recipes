@@ -23,6 +23,7 @@
 - Hosting: Render (free, Singapore, Docker) + Neon. `config/DatabaseUrlPostProcessor` converts Neon `postgresql://` URL. Owner hash via `java -jar app.jar hash-password` (owner runs it; never ask for the password).
 - Photos: optional 0–5/recipe, in Postgres behind `PhotoStorage`.
 - Backups: `.github/workflows/backup.yml` weekly pg_dump (postgres:18 image) → Actions artifact, 90 days; needs repo secret `DATABASE_URL`; re-enables itself each run (public repo 60-day pause). Hugging Face ruled out (Docker Spaces need paid plan). Render asks a $1 card check: owner to use a low-limit/virtual card.
+- Live: https://classy-recipes.onrender.com. Keep-awake: UptimeRobot → `GET /api/ping` (no DB) every 5 min; also Render health check (`/api/categories` hit the DB). DEPLOY.md §6.
 - Slug kept on title edit; Sinhala-only title → `recipe-<id>`.
 - Importer: each file once (import_log) + skip if title exists.
 

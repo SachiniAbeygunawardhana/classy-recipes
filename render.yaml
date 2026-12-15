@@ -7,7 +7,7 @@ services:
     region: singapore
     branch: main
     autoDeploy: true
-    healthCheckPath: /api/categories
+    healthCheckPath: /api/ping   # no database access, so Neon can still suspend
     envVars:
       - key: DATABASE_URL          # Neon connection string, pasted as shown in Neon
         sync: false
