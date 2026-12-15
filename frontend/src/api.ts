@@ -1,3 +1,4 @@
+import type { Issue } from './spelling'
 import type { CategoryCount, CategoryId, Me, PhotoInfo, Recipe, RecipeRequest, RecipeSummary } from './types'
 
 export class ApiError extends Error {
@@ -68,6 +69,8 @@ export const api = {
   },
   reorderPhotos: (slug: string, ids: number[]) => request<PhotoInfo[]>('PUT', `/api/recipes/${enc(slug)}/photos/order`, ids),
   deletePhoto: (id: number) => request<void>('DELETE', `/api/photos/${id}`),
+
+  spellcheck: (text: string) => request<Issue[]>('POST', '/api/admin/spellcheck', { text }),
 
   me: () => request<Me>('GET', '/api/auth/me'),
   login: (username: string, password: string) => request<Me>('POST', '/api/auth/login', { username, password }),

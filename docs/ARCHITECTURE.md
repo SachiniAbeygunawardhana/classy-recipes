@@ -165,6 +165,7 @@ erDiagram
 | POST | `/api/auth/login` · `/api/auth/logout` | — | Session login/logout |
 | GET | `/api/auth/me` | — | Is the current user the owner? (UI shows/hides edit buttons) |
 | POST/DELETE | `/api/admin/import` · `/api/admin/dummy` | owner | Import files / remove dummy data |
+| POST | `/api/admin/spellcheck` | owner | Editor spelling & grammar suggestions: forwards the English text to the LanguageTool public API (`SPELLCHECK_URL`, en-GB, ~20 req/min free) |
 
 Validation errors return `400` with per-field messages (RFC 7807 problem details).
 
@@ -203,4 +204,5 @@ Build: `Dockerfile` (multi-stage: JDK + Maven + Node build → JRE runtime, non-
 - Rate limit on login (e.g. 5 attempts / minute / IP).
 - All input validated server-side (lengths, required fields, YouTube URL whitelist); React escapes output, so recipe text can't inject scripts.
 - YouTube embeds use `youtube-nocookie.com`.
+- Spell check: only recipe text the owner asks to check is sent to LanguageTool (by the server, so the page CSP stays self-only); Sinhala-only fields are not sent.
 - Photo uploads: type checked from file content (not the name), max 5 MB, re-encoded on the server so nothing hidden is stored.

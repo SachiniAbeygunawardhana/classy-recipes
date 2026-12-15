@@ -8,9 +8,9 @@
 ## Built so far
 - Backend (`src/main/java/.../cookingrecipes`): `recipe/` (entity, CRUD+search API, slugs), `auth/` (security, login, rate limit), `importer/` (JSON import, admin endpoints), `web/SpaConfig` (SPA fallback), `common/` (problem-detail errors).
 - DB: Flyway V1 (recipe, ingredient/step/tip, import_log), V2 photos, V3 `tried` + `needs_check` + `recipe_check_note`, V4 one-off: delete dummies + re-import untouched book recipes after spelling pass. Local H2 in `.localdb/`.
-- API complete for recipes, photos, auth, admin import/dummy delete, to-check. Tests: 22 backend (MockMvc) + 11 frontend (Vitest, `src/recipeForm.test.ts`); `./mvnw package` runs both.
+- API complete for recipes, photos, auth, admin import/dummy delete, to-check. Tests: 24 backend (MockMvc) + 15 frontend (Vitest, `src/*.test.ts`); `./mvnw package` runs both.
 - Photos: `photo/` package, `V2__photos.sql`; JDBC `PhotoStorage` (bytea), server re-encodes to JPEG 1600px + 480px thumb, max 5, cached 1 yr. Browser resizes first (`imageResize.ts`).
-- Owner UI: `/login`, `/new`, `/recipes/:slug/edit` (`EditRecipePage`, `ListEditor` with reorder/headings/paste-many, `PhotoManager`, `ConfirmDialog`); `auth.tsx` context; header shows Log in when logged out.
+- Owner UI: `/login`, `/new`, `/recipes/:slug/edit` (`EditRecipePage`, `ListEditor` with reorder/headings/paste-many, `PhotoManager`, `ConfirmDialog`, `SpellCheck`); `auth.tsx` context; header shows Log in when logged out.
 - Frontend (`frontend/src`): Home (hero+search, category cards, recently added), Category, Search, Recipe (stats, sticky ingredients on desktop, tick steps, keep-screen-on, print, YouTube).
 - Design: no emoji; Playfair Display headings, Inter body, Noto Sans Sinhala; accent #a2482a; per-category tints in `categories.ts`; line icons in `components/Icon.tsx`; recipe image placeholder = title initial on tint (until photos).
 - Category display order (enum + `categories.ts`): Mains, Rice, Side Dishes, Soups, Desserts, Snacks, Cakes, Beverages, Other.
@@ -26,6 +26,7 @@
 - Live: https://classy-recipes.onrender.com. Keep-awake: UptimeRobot → `GET /api/ping` (no DB) every 5 min; also Render health check (`/api/categories` hit the DB). DEPLOY.md §6.
 - Slug kept on title edit; Sinhala-only title → `recipe-<id>`.
 - Importer: each file once (import_log) + skip if title exists. Non-dummy imports → `needs_check` + `unclear` as notes (owner-only `review` in RecipeResponse, `/to-check` page, CheckPanel "Mark as checked").
+- Editor spell check: native browser spellcheck (`textFieldProps` in `lang.ts`: en-GB, off for Sinhala) + "Check spelling & grammar" panel → `spelling/SpellCheckController` → LanguageTool public API (typography rules disabled; recipe words list in `spelling.ts`). Never translates.
 - Tried status (public, F-11c): NOT_TRIED red / NEEDS_TWEAKS yellow / FINAL green / null; `tried.ts`, `TriedBadge`, pill choice in editor.
 - Book photos: owner puts them in `book-photos/` (gitignored), Claude reads from there. Files named `data/recipes/<cat>/pNN-<slug>.json` (NN = book page). English spelling/grammar corrected (2026-12-15), Sinhala never translated; book "tried/not tested" notes set `tried`.
 

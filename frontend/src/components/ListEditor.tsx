@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { langOf } from '../lang'
+import { textFieldProps } from '../lang'
 import { moveRow, newRow, parseLines, Row } from '../recipeForm'
 import Icon from './Icon'
 
@@ -51,7 +51,7 @@ export default function ListEditor({ label, rows, onChange, itemLabel, placehold
                 id={row.key}
                 className="input"
                 value={row.text}
-                lang={langOf(row.text)}
+                {...textFieldProps(row.text)}
                 rows={multiline ? 2 : undefined}
                 placeholder={row.heading ? 'Group heading, e.g. For the icing' : placeholder}
                 aria-label={row.heading ? `Heading ${i + 1}` : `${itemLabel} ${numbered ? n : i + 1}`}

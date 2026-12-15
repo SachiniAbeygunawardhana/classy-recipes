@@ -8,7 +8,8 @@ import Icon from '../components/Icon'
 import ListEditor from '../components/ListEditor'
 import PhotoManager, { PendingPhoto } from '../components/PhotoManager'
 import { ErrorMessage, Loading } from '../components/Status'
-import { langOf } from '../lang'
+import { textFieldProps } from '../lang'
+import SpellCheck from '../components/SpellCheck'
 import { TRIED } from '../tried'
 import { emptyForm, FieldErrors, FormState, fromRecipe, fromServerErrors, toRequest, validate } from '../recipeForm'
 import type { CategoryId, PhotoInfo } from '../types'
@@ -153,7 +154,7 @@ function RecipeEditor({ slug, initial, initialPhotos = [] }: EditorProps) {
           <h2 className="form-section-title">Basics</h2>
           <div className="field">
             <label className="field-label" htmlFor="f-title">Title *</label>
-            <input {...field('title')} className="input" value={form.title} lang={langOf(form.title)} maxLength={120}
+            <input {...field('title')} className="input" value={form.title} {...textFieldProps(form.title)} maxLength={120}
                    onChange={(e) => set('title', e.target.value)} placeholder="e.g. Chicken Curry" />
             {err('title')}
           </div>
@@ -182,7 +183,7 @@ function RecipeEditor({ slug, initial, initialPhotos = [] }: EditorProps) {
           <div className="field">
             <label className="field-label" htmlFor="f-description">Short description</label>
             <textarea {...field('description')} className="input" rows={2} maxLength={500} value={form.description}
-                      lang={langOf(form.description)} onChange={(e) => set('description', e.target.value)}
+                      {...textFieldProps(form.description)} onChange={(e) => set('description', e.target.value)}
                       placeholder="One line about the dish (optional)" />
             {err('description')}
           </div>
@@ -230,6 +231,8 @@ function RecipeEditor({ slug, initial, initialPhotos = [] }: EditorProps) {
           <h2 className="form-section-title">Photos <span className="optional">optional</span></h2>
           <PhotoManager slug={slug} photos={photos} onPhotos={setPhotos} pending={pending} onPending={setPending} />
         </section>
+
+        <SpellCheck form={form} onChange={setForm} />
 
         {formError && <p className="field-error form-error" role="alert">{formError}</p>}
 

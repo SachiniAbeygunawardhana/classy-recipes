@@ -712,3 +712,25 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
 .check-actions, .check-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; }
 
 @media print { .check-panel, .check-banner { display: none; } }
+
+/* Spelling & grammar check (editor) */
+.spell-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.spell-head .form-section-title { margin-bottom: 2px; }
+.spell-ok { margin: 12px 0 0; color: #2f6b3a; font-weight: 600; }
+.spell-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 10px; }
+.spell-item { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px 12px; background: #fff; }
+.spell-where {
+  background: none; border: 0; padding: 0; font: inherit; font-size: 0.8rem; font-weight: 700;
+  color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer;
+}
+.spell-where:hover { text-decoration: underline; }
+.spell-context { margin: 4px 0; overflow-wrap: anywhere; }
+.spell-context mark { background: #fde2d6; color: inherit; border-radius: 3px; padding: 0 2px; text-decoration: underline wavy #c0392b; }
+.spell-item .small { margin: 0; }
+.spell-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chip-btn {
+  min-height: 36px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line-strong);
+  background: #fff; font: inherit; font-size: 0.9rem; cursor: pointer;
+}
+.chip-btn:hover { border-color: var(--accent); color: var(--accent); }
+.chip-btn.subtle { color: var(--muted); border-style: dashed; }
