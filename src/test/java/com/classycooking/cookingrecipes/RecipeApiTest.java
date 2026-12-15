@@ -44,7 +44,7 @@ class RecipeApiTest {
         mvc.perform(get("/api/categories"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(9)))
-                .andExpect(jsonPath("$[0].label").value("Desserts"));
+                .andExpect(jsonPath("$[0].label").value("Mains"));
     }
 
     @Test

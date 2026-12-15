@@ -2,25 +2,33 @@ import { Link } from 'react-router-dom'
 import { categoryById } from '../categories'
 import { langOf } from '../lang'
 import type { RecipeSummary } from '../types'
+import Icon from './Icon'
 
-export default function RecipeList({ recipes, showCategory = false }: { recipes: RecipeSummary[]; showCategory?: boolean }) {
+/** Grid of recipe cards. Until photos exist, the image area shows the title's initial on the category tint. */
+export default function RecipeList({ recipes, showCategory = true }: { recipes: RecipeSummary[]; showCategory?: boolean }) {
   return (
-    <ul className="recipe-list">
+    <ul className="recipe-grid">
       {recipes.map((r) => {
         const cat = categoryById(r.category)
         return (
           <li key={r.id}>
             <Link to={`/recipes/${r.slug}`} className="recipe-card">
-              <span className="thumb" aria-hidden="true">{cat.emoji}</span>
-              <span className="recipe-card-body">
-                <span className="recipe-card-title" lang={langOf(r.title)}>{r.title}</span>
-                {r.description && <span className="muted clamp" lang={langOf(r.description)}>{r.description}</span>}
-                <span className="meta-line">
-                  {showCategory && <span>{cat.label}</span>}
-                  {r.totalMinutes != null && <span>⏱ {formatMinutes(r.totalMinutes)}</span>}
-                  {r.hasVideo && <span>▶ Video</span>}
+              <div className="recipe-card-media" style={{ background: cat.tint }}>
+                <span className="monogram" lang={langOf(r.title)} aria-hidden="true">
+                  {Array.from(r.title)[0]}
                 </span>
-              </span>
+                {r.hasVideo && (
+                  <span className="badge"><Icon name="play" size={12} /> Video</span>
+                )}
+              </div>
+              <div className="recipe-card-body">
+                {showCategory && <span className="eyebrow">{cat.label}</span>}
+                <h3 className="recipe-card-title" lang={langOf(r.title)}>{r.title}</h3>
+                {r.description && <p className="recipe-card-desc" lang={langOf(r.description)}>{r.description}</p>}
+                {r.totalMinutes != null && (
+                  <span className="meta"><Icon name="clock" size={15} /> {formatMinutes(r.totalMinutes)}</span>
+                )}
+              </div>
             </Link>
           </li>
         )
@@ -32,5 +40,5 @@ export default function RecipeList({ recipes, showCategory = false }: { recipes:
 export function formatMinutes(m: number) {
   if (m < 60) return `${m} min`
   const h = Math.floor(m / 60)
-  return m % 60 ? `${h} h ${m % 60} min` : `${h} h`
+  return m % 60 ? `${h} hr ${m % 60} min` : `${h} hr`
 }

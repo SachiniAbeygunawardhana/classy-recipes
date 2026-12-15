@@ -1,5 +1,9 @@
 export function Loading() {
-  return <p className="status" aria-live="polite">Loading…</p>
+  return (
+    <div className="status" aria-live="polite">
+      <span className="spinner" aria-hidden="true" /> Loading…
+    </div>
+  )
 }
 
 export function ErrorMessage({ error }: { error: Error }) {

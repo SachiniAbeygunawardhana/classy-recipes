@@ -16,7 +16,7 @@
 - Mobile-first UI: design for ~375px width first, then scale up.
 - Only the owner may create/edit/delete recipes. Every write endpoint must require auth.
 - Mandatory recipe fields: title, category, ingredients (≥1), steps (≥1). Optional: tips, YouTube link.
-- Categories (fixed): Desserts, Cakes, Beverages, Mains, Rice, Side Dishes, Soups, Snacks, Other.
+- Categories (fixed, in display order): Mains, Rice, Side Dishes, Soups, Desserts, Snacks, Cakes, Beverages, Other.
 - Recipes may be Sinhala, English or mixed. Keep UTF-8 everywhere; test UI with Sinhala text.
 - Transcribing recipe photos: copy text faithfully in the original language (never translate unless asked); don't invent quantities. Mark unreadable parts `[?]` and list them for the owner.
 - Dummy recipes are marked `"dummy": true` so they can be removed in one go.

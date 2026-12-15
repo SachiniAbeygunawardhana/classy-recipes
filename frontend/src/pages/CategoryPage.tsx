@@ -16,14 +16,24 @@ export default function CategoryPage() {
 
   return (
     <>
-      <Link to="/" className="back">← All categories</Link>
-      <h1 className="page-title">
-        <span aria-hidden="true">{category.emoji}</span> {category.label}
-      </h1>
-      {error && <ErrorMessage error={error} />}
-      {loading && !data && <Loading />}
-      {data && data.length === 0 && <p className="status">No recipes here yet.</p>}
-      {data && data.length > 0 && <RecipeList recipes={data} />}
+      <section className="page-head" style={{ background: category.tint }}>
+        <div className="wrap">
+          <nav className="breadcrumb" aria-label="Breadcrumb">
+            <Link to="/">Home</Link> <span aria-hidden="true">/</span> <span>{category.label}</span>
+          </nav>
+          <h1 className="display">{category.label}</h1>
+          <p className="page-sub">
+            {category.blurb}
+            {data && ` · ${data.length} ${data.length === 1 ? 'recipe' : 'recipes'}`}
+          </p>
+        </div>
+      </section>
+      <section className="wrap section">
+        {error && <ErrorMessage error={error} />}
+        {loading && !data && <Loading />}
+        {data && data.length === 0 && <p className="status">No recipes here yet.</p>}
+        {data && data.length > 0 && <RecipeList recipes={data} showCategory={false} />}
+      </section>
     </>
   )
 }

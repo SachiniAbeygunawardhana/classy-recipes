@@ -116,7 +116,7 @@ erDiagram
   }
 ```
 
-- **Category is an enum**, not a table: the list is fixed (`DESSERTS, CAKES, BEVERAGES, MAINS, RICE, SIDE_DISHES, SOUPS, SNACKS, OTHER`). Adding one later is a one-line change plus a migration.
+- **Category is an enum**, not a table: the list is fixed (`MAINS, RICE, SIDE_DISHES, SOUPS, DESSERTS, SNACKS, CAKES, BEVERAGES, OTHER`, in display order). Adding one later is a one-line change plus a migration.
 - **Slugs:** made from the title's Latin letters (`butter-cake`). If a title is only Sinhala, the slug is `recipe-<id>`, so URLs stay short and shareable.
 - **Ingredients are free-text lines**, not split into quantity/unit/name. Handwritten recipes are irregular ("a pinch", "salt to taste"); forcing structure would lose information. Headings group lines.
 

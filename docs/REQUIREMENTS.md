@@ -38,7 +38,7 @@ Priority: **M** = must, **S** = should, **C** = could.
 ### 4.1 Categories
 | ID | Requirement | P |
 |---|---|---|
-| F-1 | Fixed categories: Desserts, Cakes, Beverages, Mains, Rice, Side Dishes, Soups, Snacks, Other. | M |
+| F-1 | Fixed categories, shown in this order: Mains, Rice, Side Dishes, Soups, Desserts, Snacks, Cakes, Beverages, Other. | M |
 | F-2 | Each recipe belongs to exactly one category. | M |
 | F-3 | Home page shows every category with its recipe count; tapping one lists its recipes. | M |
 

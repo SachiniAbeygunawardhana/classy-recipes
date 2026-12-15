@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { api, ApiError } from '../api'
 import { categoryById } from '../categories'
+import Icon from '../components/Icon'
 import { formatMinutes } from '../components/RecipeList'
 import { ErrorMessage, Loading } from '../components/Status'
 import { langOf } from '../lang'
@@ -46,99 +47,131 @@ export default function RecipePage() {
   }, [r])
 
   if (error instanceof ApiError && error.status === 404) return <NotFoundPage />
-  if (error) return <ErrorMessage error={error} />
-  if (loading || !r) return <Loading />
+  if (error) return <div className="wrap section"><ErrorMessage error={error} /></div>
+  if (loading || !r) return <div className="wrap section"><Loading /></div>
 
   const cat = categoryById(r.category)
-  const total = (r.prepMinutes ?? 0) + (r.cookMinutes ?? 0)
+  const stats = [
+    r.prepMinutes != null && { label: 'Prep', value: formatMinutes(r.prepMinutes) },
+    r.cookMinutes != null && { label: 'Cook', value: formatMinutes(r.cookMinutes) },
+    r.prepMinutes != null && r.cookMinutes != null && { label: 'Total', value: formatMinutes(r.prepMinutes + r.cookMinutes) },
+    r.servings != null && { label: 'Serves', value: String(r.servings) },
+  ].filter(Boolean) as { label: string; value: string }[]
+  const ingredientCount = r.ingredients.filter((i) => !i.heading).length
 
   return (
     <article className="recipe">
-      <Link to={`/category/${cat.path}`} className="back">← {cat.label}</Link>
-      <h1 className="page-title" lang={langOf(r.title)}>{r.title}</h1>
-      {r.description && <p className="lead" lang={langOf(r.description)}>{r.description}</p>}
+      <header className="recipe-head" style={{ background: cat.tint }}>
+        <div className="wrap">
+          <nav className="breadcrumb" aria-label="Breadcrumb">
+            <Link to="/">Home</Link> <span aria-hidden="true">/</span>{' '}
+            <Link to={`/category/${cat.path}`}>{cat.label}</Link>
+          </nav>
+          <h1 className="display" lang={langOf(r.title)}>{r.title}</h1>
+          {r.description && <p className="page-sub" lang={langOf(r.description)}>{r.description}</p>}
 
-      <ul className="chips" aria-label="Recipe details">
-        {r.servings != null && <li>🍽 Serves {r.servings}</li>}
-        {r.prepMinutes != null && <li>🔪 Prep {formatMinutes(r.prepMinutes)}</li>}
-        {r.cookMinutes != null && <li>🔥 Cook {formatMinutes(r.cookMinutes)}</li>}
-        {r.prepMinutes != null && r.cookMinutes != null && <li>⏱ Total {formatMinutes(total)}</li>}
-      </ul>
-
-      <div className="toolbar">
-        {wake.supported && (
-          <button type="button" className={`btn ${wake.active ? 'on' : ''}`} aria-pressed={wake.active} onClick={wake.toggle}>
-            {wake.active ? '☀️ Screen stays on' : '💡 Keep screen on'}
-          </button>
-        )}
-        {checked.size > 0 && (
-          <button type="button" className="btn" onClick={reset}>↺ Clear ticks</button>
-        )}
-      </div>
-
-      <section className="card">
-        <h2>Ingredients</h2>
-        <ul className="checklist">
-          {r.ingredients.map((ing, i) =>
-            ing.heading ? (
-              <li key={i} className="group-heading" lang={langOf(ing.text)}>{ing.text}</li>
-            ) : (
-              <li key={i}>
-                <label className={checked.has(`i${i}`) ? 'done' : ''}>
-                  <input type="checkbox" checked={checked.has(`i${i}`)} onChange={() => toggle(`i${i}`)} />
-                  <span lang={langOf(ing.text)}>{ing.text}</span>
-                </label>
-              </li>
-            ),
+          {stats.length > 0 && (
+            <dl className="stats">
+              {stats.map((s) => (
+                <div key={s.label}>
+                  <dt>{s.label}</dt>
+                  <dd>{s.value}</dd>
+                </div>
+              ))}
+            </dl>
           )}
-        </ul>
-      </section>
 
-      <section className="card">
-        <h2>Steps</h2>
-        <ol className="steps">
-          {r.steps.map((step, i) => (
-            <li key={i}>
-              <button
-                type="button"
-                className={checked.has(`s${i}`) ? 'step done' : 'step'}
-                aria-pressed={checked.has(`s${i}`)}
-                onClick={() => toggle(`s${i}`)}
-              >
-                <span className="step-no" aria-hidden="true">{checked.has(`s${i}`) ? '✓' : i + 1}</span>
-                <span lang={langOf(step)}>{step}</span>
+          <div className="actions">
+            {wake.supported && (
+              <button type="button" className={`btn btn-ghost${wake.active ? ' is-on' : ''}`} aria-pressed={wake.active} onClick={wake.toggle}>
+                <Icon name="sun" size={18} /> {wake.active ? 'Screen stays on' : 'Keep screen on'}
               </button>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      {r.tips.length > 0 && (
-        <section className="card tips">
-          <h2>Tips</h2>
-          <ul>
-            {r.tips.map((tip, i) => (
-              <li key={i} lang={langOf(tip)}>{tip}</li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {r.youtubeId && (
-        <section className="card">
-          <h2>Video</h2>
-          <div className="video">
-            <iframe
-              src={`https://www.youtube-nocookie.com/embed/${r.youtubeId}`}
-              title={`Video: ${r.title}`}
-              loading="lazy"
-              allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            />
+            )}
+            <button type="button" className="btn btn-ghost" onClick={() => window.print()}>
+              <Icon name="printer" size={18} /> Print
+            </button>
+            {checked.size > 0 && (
+              <button type="button" className="btn btn-ghost" onClick={reset}>
+                <Icon name="reset" size={18} /> Clear ticks
+              </button>
+            )}
           </div>
-          <a href={r.youtubeUrl!} target="_blank" rel="noopener noreferrer">Open in YouTube ↗</a>
-        </section>
-      )}
+        </div>
+      </header>
+
+      <div className="wrap recipe-body">
+        <aside className="panel ingredients">
+          <h2 className="panel-title">
+            Ingredients <span className="count">{ingredientCount}</span>
+          </h2>
+          <ul className="checklist">
+            {r.ingredients.map((ing, i) =>
+              ing.heading ? (
+                <li key={i} className="group-heading" lang={langOf(ing.text)}>{ing.text}</li>
+              ) : (
+                <li key={i}>
+                  <label className={checked.has(`i${i}`) ? 'done' : undefined}>
+                    <input type="checkbox" checked={checked.has(`i${i}`)} onChange={() => toggle(`i${i}`)} />
+                    <span className="box" aria-hidden="true"><Icon name="check" size={14} /></span>
+                    <span lang={langOf(ing.text)}>{ing.text}</span>
+                  </label>
+                </li>
+              ),
+            )}
+          </ul>
+        </aside>
+
+        <div className="method">
+          <section>
+            <h2 className="panel-title">Method</h2>
+            <ol className="steps">
+              {r.steps.map((step, i) => {
+                const done = checked.has(`s${i}`)
+                return (
+                  <li key={i}>
+                    <button type="button" className={`step${done ? ' done' : ''}`} aria-pressed={done} onClick={() => toggle(`s${i}`)}>
+                      <span className="step-no" aria-hidden="true">
+                        {done ? <Icon name="check" size={16} /> : String(i + 1).padStart(2, '0')}
+                      </span>
+                      <span className="step-text" lang={langOf(step)}>{step}</span>
+                    </button>
+                  </li>
+                )
+              })}
+            </ol>
+            <p className="hint">Tap a step to mark it done.</p>
+          </section>
+
+          {r.tips.length > 0 && (
+            <section className="tips">
+              <h2 className="panel-title"><Icon name="bulb" size={20} /> Tips</h2>
+              <ul>
+                {r.tips.map((tip, i) => (
+                  <li key={i} lang={langOf(tip)}>{tip}</li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {r.youtubeId && (
+            <section className="video-block">
+              <h2 className="panel-title">Watch</h2>
+              <div className="video">
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${r.youtubeId}`}
+                  title={`Video: ${r.title}`}
+                  loading="lazy"
+                  allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              </div>
+              <a className="link" href={r.youtubeUrl!} target="_blank" rel="noopener noreferrer">
+                Open in YouTube <Icon name="external" size={15} />
+              </a>
+            </section>
+          )}
+        </div>
+      </div>
     </article>
   )
 }
